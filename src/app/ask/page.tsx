@@ -42,7 +42,7 @@ const initialMessages: Message[] = [
 
 export default function AskPage() {
   const [messages, setMessages] = useState<Message[]>(initialMessages);
-  const [language, setLanguage] = useState('en-IN'); // Malayalam: 'ml-IN'
+  const [language, setLanguage] = useState('en-IN'); // Malayalam: 'ml-IN', Hindi: 'hi-IN'
   const [location, setLocation] = useState('Detecting...');
   const [optimisticMessages, addOptimisticMessage] = useOptimistic<
     Message[],
@@ -87,9 +87,16 @@ export default function AskPage() {
     addOptimisticMessage(userMessage);
     formRef.current?.reset();
 
+    let langName = 'English';
+    if (language === 'ml-IN') {
+      langName = 'Malayalam';
+    } else if (language === 'hi-IN') {
+      langName = 'Hindi';
+    }
+
     const aiResponse = await getAIResponse(
       query,
-      language === 'en-IN' ? 'English' : 'Malayalam',
+      langName,
       location
     );
     setMessages((prev) => [...prev, userMessage, aiResponse]);
@@ -146,6 +153,7 @@ export default function AskPage() {
                 <SelectContent>
                   <SelectItem value="en-IN">English</SelectItem>
                   <SelectItem value="ml-IN">മലയാളം (Malayalam)</SelectItem>
+                  <SelectItem value="hi-IN">हिन्दी (Hindi)</SelectItem>
                 </SelectContent>
               </Select>
             </CardContent>

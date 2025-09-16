@@ -58,6 +58,7 @@ export default function LoginPage() {
                 <SelectContent>
                   <SelectItem value="en">English</SelectItem>
                   <SelectItem value="ml">മലയാളം (Malayalam)</SelectItem>
+                  <SelectItem value="hi">हिन्दी (Hindi)</SelectItem>
                 </SelectContent>
               </Select>
             </div>
