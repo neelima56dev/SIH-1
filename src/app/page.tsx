@@ -47,15 +47,6 @@ export default function LoginPage() {
         ease: 'easeOut',
       },
     },
-    exit: {
-      opacity: 0,
-      x: '100vw',
-      transition: {
-        ease: 'easeIn',
-        duration: 0.5,
-        delay: 1.5,
-      },
-    },
   };
 
   return (
@@ -65,7 +56,7 @@ export default function LoginPage() {
           <motion.div
             variants={emblemVariants}
             initial="hidden"
-            animate={["visible", "exit"]}
+            animate="visible"
           >
             <Image
               src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg"
