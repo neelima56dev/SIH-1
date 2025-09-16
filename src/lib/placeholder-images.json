@@ -18,6 +18,24 @@
       "description": "A vibrant image of a healthy farm with modern technology.",
       "imageUrl": "https://picsum.photos/seed/krishi3/600/400",
       "imageHint": "modern farm"
+    },
+    {
+      "id": "scheme-pm-kisan",
+      "description": "A farmer receiving benefits.",
+      "imageUrl": "https://picsum.photos/seed/scheme1/400/200",
+      "imageHint": "farmer benefit"
+    },
+    {
+      "id": "scheme-soil-health-card",
+      "description": "A soil health card.",
+      "imageUrl": "https://picsum.photos/seed/scheme2/400/200",
+      "imageHint": "soil card"
+    },
+    {
+      "id": "scheme-pm-fasal-bima",
+      "description": "Crops in a field.",
+      "imageUrl": "https://picsum.photos/seed/scheme3/400/200",
+      "imageHint": "crop field"
     }
   ]
 }

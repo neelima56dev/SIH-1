@@ -13,7 +13,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { Phone, Mail, MapPin } from 'lucide-react';
+import { Phone, Mail, MapPin, BookOpenCheck } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarHeader, SidebarContent, SidebarSeparator } from '@/components/ui/sidebar';
 import { MessageSquare, History, Bell, User } from 'lucide-react';
@@ -53,6 +53,15 @@ export default function ContactPage() {
               >
                 <Bell />
                 <span>Notifications</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                onClick={() => router.push('/schemes')}
+                tooltip="Government Schemes"
+              >
+                <BookOpenCheck />
+                <span>Schemes</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
              <SidebarMenuItem>

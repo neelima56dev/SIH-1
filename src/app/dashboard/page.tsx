@@ -18,6 +18,7 @@ import {
   ArrowRight,
   User,
   Phone,
+  BookOpenCheck,
 } from 'lucide-react';
 import {
   Sidebar,
@@ -100,6 +101,15 @@ export default function DashboardPage() {
             </SidebarMenuItem>
              <SidebarMenuItem>
               <SidebarMenuButton
+                onClick={() => router.push('/schemes')}
+                tooltip="Government Schemes"
+              >
+                <BookOpenCheck />
+                <span>Schemes</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+             <SidebarMenuItem>
+              <SidebarMenuButton
                 onClick={() => router.push('/profile')}
                 tooltip="View your profile"
               >
@@ -120,7 +130,7 @@ export default function DashboardPage() {
         </SidebarContent>
       </Sidebar>
       <SidebarInset>
-        <div className="flex flex-col h-screen bg-no-repeat bg-cover bg-center" style={{backgroundImage: "linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=2070&auto=format&fit=crop')"}}>
+        <div className="flex flex-col h-screen bg-no-repeat bg-cover bg-center" style={{backgroundImage: "linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1492496913980-501348b61469?q=80&w=1974&auto=format&fit=crop')"}}>
           <Header />
           <main className="flex-1 p-4 md:p-8 overflow-y-auto">
             <div className="max-w-6xl mx-auto">
@@ -132,7 +142,7 @@ export default function DashboardPage() {
                     Your smart farming assistant. How can we help you today?
                   </p>
                </div>
-              <div className="grid grid-cols-2 lg:grid-cols-5 gap-6">
+              <div className="grid grid-cols-2 lg:grid-cols-6 gap-6">
                 <DashboardCard
                   title="Ask a Query"
                   description="Get instant AI-powered advice."
@@ -150,6 +160,12 @@ export default function DashboardPage() {
                   description="Check alerts and updates."
                   icon={<Bell className="h-10 w-10" />}
                   onClick={() => router.push('/notifications')}
+                />
+                 <DashboardCard
+                  title="Schemes"
+                  description="View government schemes."
+                  icon={<BookOpenCheck className="h-10 w-10" />}
+                  onClick={() => router.push('/schemes')}
                 />
                  <DashboardCard
                   title="Profile"

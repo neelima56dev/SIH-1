@@ -3,7 +3,12 @@
 import { Header } from '@/components/header';
 import {
   Sidebar,
+  SidebarContent,
+  SidebarHeader,
   SidebarInset,
+  SidebarMenu,
+  SidebarMenuItem,
+  SidebarMenuButton,
   SidebarProvider,
 } from '@/components/ui/sidebar';
 import {
@@ -13,7 +18,8 @@ import {
   CardTitle,
   CardDescription,
 } from '@/components/ui/card';
-import { BellRing, Zap } from 'lucide-react';
+import { BellRing, Zap, MessageSquare, History, Bell, User, Phone, BookOpenCheck } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 
 const notifications = [
   {
@@ -47,9 +53,73 @@ const notifications = [
 ];
 
 export default function NotificationsPage() {
+  const router = useRouter();
   return (
     <SidebarProvider>
-      <Sidebar></Sidebar>
+       <Sidebar>
+        <SidebarHeader>
+          <h2 className="text-lg font-semibold font-headline">Navigation</h2>
+        </SidebarHeader>
+        <SidebarContent>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                onClick={() => router.push('/ask')}
+                tooltip="Ask a new question"
+              >
+                <MessageSquare />
+                <span>Ask Query</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                onClick={() => router.push('/history')}
+                tooltip="View past queries"
+              >
+                <History />
+                <span>Query History</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                onClick={() => router.push('/notifications')}
+                tooltip="See your notifications"
+                isActive
+              >
+                <Bell />
+                <span>Notifications</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                onClick={() => router.push('/schemes')}
+                tooltip="Government Schemes"
+              >
+                <BookOpenCheck />
+                <span>Schemes</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+             <SidebarMenuItem>
+              <SidebarMenuButton
+                onClick={() => router.push('/profile')}
+                tooltip="View your profile"
+              >
+                <User />
+                <span>Profile</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+                <SidebarMenuButton
+                    onClick={() => router.push('/contact')}
+                    tooltip="Contact Information"
+                >
+                    <Phone />
+                    <span>Contact</span>
+                </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarContent>
+      </Sidebar>
       <SidebarInset>
         <div className="flex flex-col h-screen">
           <Header />
