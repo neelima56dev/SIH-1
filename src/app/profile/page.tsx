@@ -1,4 +1,6 @@
+'use client';
 
+import { useState } from 'react';
 import { Header } from '@/components/header';
 import {
   Sidebar,
@@ -8,46 +10,131 @@ import {
 import {
   Card,
   CardContent,
+  CardFooter,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { User, MapPin, Wheat } from 'lucide-react';
+import { User, MapPin, Wheat, Pencil, Save, X } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 
 export default function ProfilePage() {
+  const [isEditing, setIsEditing] = useState(false);
+  const [profile, setProfile] = useState({
+    name: 'Farmer John',
+    location: 'Kerala, India',
+    crops: 'Rice, Coconut, Spices',
+  });
+  const [tempProfile, setTempProfile] = useState(profile);
+
+  const handleEdit = () => {
+    setTempProfile(profile);
+    setIsEditing(true);
+  };
+
+  const handleCancel = () => {
+    setIsEditing(false);
+  };
+
+  const handleSave = () => {
+    setProfile(tempProfile);
+    setIsEditing(false);
+  };
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { id, value } = e.target;
+    setTempProfile((prev) => ({ ...prev, [id]: value }));
+  };
+
   return (
     <SidebarProvider>
       <Sidebar></Sidebar>
       <SidebarInset>
         <div className="flex flex-col h-screen">
           <Header />
-          <main className="flex-1 p-4 md:p-6 overflow-y-auto bg-no-repeat bg-cover bg-center" style={{backgroundImage: "url('/background-watermark.png')"}}>
+          <main
+            className="flex-1 p-4 md:p-6 overflow-y-auto bg-no-repeat bg-cover bg-center"
+            style={{ backgroundImage: "url('/background-watermark.png')" }}
+          >
             <div className="max-w-4xl mx-auto">
-              <h2 className="text-2xl font-bold mb-4 text-primary">My Profile</h2>
+              <div className="flex justify-between items-center mb-4">
+                <h2 className="text-2xl font-bold text-primary">My Profile</h2>
+                {!isEditing && (
+                  <Button variant="outline" onClick={handleEdit}>
+                    <Pencil className="mr-2 h-4 w-4" /> Edit Profile
+                  </Button>
+                )}
+              </div>
               <Card className="shadow-lg rounded-xl">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-4">
                     <div className="p-3 bg-primary/10 rounded-full">
                       <User className="w-8 h-8 text-primary" />
                     </div>
-                    <span className="text-2xl">Farmer John</span>
+                    {isEditing ? (
+                       <div className="w-full">
+                         <Label htmlFor="name" className="text-sm font-medium">Name</Label>
+                         <Input
+                           id="name"
+                           value={tempProfile.name}
+                           onChange={handleInputChange}
+                           className="text-2xl"
+                         />
+                       </div>
+                    ) : (
+                      <span className="text-2xl">{profile.name}</span>
+                    )}
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div>
                     <h3 className="font-semibold flex items-center gap-2 mb-2">
-                       <MapPin className="w-5 h-5 text-muted-foreground" />
-                       Location
+                      <MapPin className="w-5 h-5 text-muted-foreground" />
+                      Location
                     </h3>
-                    <p className="text-muted-foreground ml-7">Kerala, India</p>
+                    {isEditing ? (
+                      <Input
+                        id="location"
+                        value={tempProfile.location}
+                        onChange={handleInputChange}
+                        className="ml-7 w-auto"
+                      />
+                    ) : (
+                      <p className="text-muted-foreground ml-7">
+                        {profile.location}
+                      </p>
+                    )}
                   </div>
-                   <div>
+                  <div>
                     <h3 className="font-semibold flex items-center gap-2 mb-2">
-                       <Wheat className="w-5 h-5 text-muted-foreground" />
-                       Crops
+                      <Wheat className="w-5 h-5 text-muted-foreground" />
+                      Crops
                     </h3>
-                    <p className="text-muted-foreground ml-7">Rice, Coconut, Spices</p>
+                    {isEditing ? (
+                      <Input
+                        id="crops"
+                        value={tempProfile.crops}
+                        onChange={handleInputChange}
+                        className="ml-7 w-auto"
+                      />
+                    ) : (
+                      <p className="text-muted-foreground ml-7">
+                        {profile.crops}
+                      </p>
+                    )}
                   </div>
                 </CardContent>
+                {isEditing && (
+                  <CardFooter className="justify-end gap-2">
+                    <Button variant="outline" onClick={handleCancel}>
+                       <X className="mr-2 h-4 w-4" /> Cancel
+                    </Button>
+                    <Button onClick={handleSave}>
+                      <Save className="mr-2 h-4 w-4" /> Save Changes
+                    </Button>
+                  </CardFooter>
+                )}
               </Card>
             </div>
           </main>
