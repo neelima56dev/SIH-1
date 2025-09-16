@@ -35,7 +35,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-background p-4 bg-no-repeat bg-cover bg-center" style={{backgroundImage: "url('https://images.unsplash.com/photo-1559523173-b3604313b5fd?q=80&w=2070&auto=format&fit=crop')"}}>
+    <div className="flex items-center justify-center min-h-screen bg-background p-4 bg-no-repeat bg-cover bg-center" style={{backgroundImage: "url('https://images.unsplash.com/photo-1627920769853-9a3b66d93175?q=80&w=1932&auto=format&fit=crop')"}}>
       <Card className="w-full max-w-sm shadow-lg rounded-xl">
         <CardHeader className="items-center text-center">
           <Image
