@@ -92,32 +92,38 @@ export default function ContactPage() {
                 <CardHeader>
                   <CardTitle>Agriculture Office Contact Details</CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="flex items-center gap-4">
-                    <MapPin className="w-6 h-6 text-primary" />
+                <CardContent className="space-y-6">
+                  <div className="flex items-start gap-4">
+                    <div className="bg-primary/10 p-3 rounded-full">
+                        <MapPin className="w-6 h-6 text-primary" />
+                    </div>
                     <div>
-                      <h3 className="font-semibold">Address</h3>
-                      <p className="text-muted-foreground">
+                      <h3 className="font-semibold text-lg">Address</h3>
+                      <p className="text-muted-foreground mt-1">
                         Krishi Bhavan, Near Civil Station,
                         <br />
                         Anytown, Kerala - 682030
                       </p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-4">
-                    <Phone className="w-6 h-6 text-primary" />
+                  <div className="flex items-start gap-4">
+                    <div className="bg-primary/10 p-3 rounded-full">
+                        <Phone className="w-6 h-6 text-primary" />
+                    </div>
                     <div>
-                      <h3 className="font-semibold">Phone</h3>
-                      <p className="text-muted-foreground">
+                      <h3 className="font-semibold text-lg">Phone</h3>
+                      <p className="text-muted-foreground mt-1">
                         +91-484-242-2242
                       </p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-4">
-                    <Mail className="w-6 h-6 text-primary" />
+                  <div className="flex items-start gap-4">
+                    <div className="bg-primary/10 p-3 rounded-full">
+                        <Mail className="w-6 h-6 text-primary" />
+                    </div>
                     <div>
-                      <h3 className="font-semibold">Email</h3>
-                      <p className="text-muted-foreground">
+                      <h3 className="font-semibold text-lg">Email</h3>
+                      <p className="text-muted-foreground mt-1">
                         contact@krishibhavan.gov.in
                       </p>
                     </div>
