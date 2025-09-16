@@ -18,7 +18,7 @@ import Image from 'next/image';
 
 export function Header() {
   return (
-    <header className="flex h-16 shrink-0 items-center justify-between border-b bg-card px-4 md:px-6 sticky top-0 z-20">
+    <header className="flex h-16 shrink-0 items-center justify-between border-b bg-card/80 backdrop-blur-sm px-4 md:px-6 sticky top-0 z-20">
       <div className="flex items-center gap-4">
         <SidebarTrigger className="md:hidden" />
         <div className="flex items-center gap-2">
@@ -28,8 +28,8 @@ export function Header() {
             width={32}
             height={32}
           />
-          <h1 className="text-xl font-bold tracking-tight font-headline">
-            Krishi Sahayak
+          <h1 className="text-xl font-bold tracking-tight font-headline text-primary">
+            KrishiMitra
           </h1>
         </div>
       </div>

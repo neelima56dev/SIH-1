@@ -35,8 +35,8 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-background p-4">
-      <Card className="w-full max-w-sm shadow-lg">
+    <div className="flex items-center justify-center min-h-screen bg-background p-4 bg-no-repeat bg-cover bg-center" style={{backgroundImage: "url('/background-watermark.png')"}}>
+      <Card className="w-full max-w-sm shadow-lg rounded-xl">
         <CardHeader className="items-center text-center">
           <Image
             src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg"
@@ -45,8 +45,8 @@ export default function LoginPage() {
             height={50}
             className="mb-4"
           />
-          <CardTitle className="text-2xl font-bold tracking-tight">
-            Krishi Sahayak
+          <CardTitle className="text-2xl font-bold tracking-tight text-primary">
+            KrishiMitra
           </CardTitle>
           <CardDescription>
             Your AI Farming Assistant. Please log in to continue.

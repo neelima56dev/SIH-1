@@ -41,6 +41,7 @@ import {
   History,
   Bell,
   MessageSquare,
+  User,
 } from 'lucide-react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -50,7 +51,7 @@ const initialMessages: Message[] = [
     id: 'init',
     role: 'ai',
     content:
-      'Hello! I am Krishi Sahayak, your AI assistant for farming. How can I help you today? You can ask me in English or Malayalam.',
+      'Hello! I am KrishiMitra, your AI assistant for farming. How can I help you today? You can ask me in English or Malayalam.',
   },
 ];
 
@@ -167,13 +168,22 @@ export default function AskPage() {
                 <span>Notifications</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
+             <SidebarMenuItem>
+              <SidebarMenuButton
+                onClick={() => router.push('/profile')}
+                tooltip="View your profile"
+              >
+                <User />
+                <span>Profile</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
           </SidebarMenu>
           <SidebarSeparator />
           <div className="p-4 space-y-4">
             <h2 className="text-lg font-semibold font-headline -mx-4 px-4 -mb-2">
               Farm Context
             </h2>
-            <Card className="shadow-sm">
+            <Card className="shadow-md rounded-xl">
               {farmContextImage && (
                 <Image
                   src={farmContextImage.imageUrl}
@@ -203,7 +213,7 @@ export default function AskPage() {
                 </div>
               </CardContent>
             </Card>
-            <Card className="shadow-sm">
+            <Card className="shadow-md rounded-xl">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Languages className="w-4 h-4" /> Language
@@ -226,7 +236,7 @@ export default function AskPage() {
         </SidebarContent>
       </Sidebar>
       <SidebarInset>
-        <div className="flex flex-col h-screen">
+        <div className="flex flex-col h-screen bg-no-repeat bg-cover bg-center" style={{backgroundImage: "url('/background-watermark.png')"}}>
           <Header />
           <main
             ref={scrollAreaRef}
