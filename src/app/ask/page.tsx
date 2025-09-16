@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useOptimistic, useRef } from 'react';
+import { useRouter } from 'next/navigation';
 import { getAIResponse } from '../actions';
 import type { Message } from '../actions';
 import type { Conversation } from '@/lib/types';
@@ -12,7 +13,11 @@ import {
   SidebarContent,
   SidebarHeader,
   SidebarInset,
+  SidebarMenu,
+  SidebarMenuItem,
+  SidebarMenuButton,
   SidebarProvider,
+  SidebarSeparator,
 } from '@/components/ui/sidebar';
 import {
   Select,
@@ -28,7 +33,15 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { MapPin, CloudSun, Wheat, Languages } from 'lucide-react';
+import {
+  MapPin,
+  CloudSun,
+  Wheat,
+  Languages,
+  History,
+  Bell,
+  MessageSquare,
+} from 'lucide-react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
@@ -42,6 +55,7 @@ const initialMessages: Message[] = [
 ];
 
 export default function AskPage() {
+  const router = useRouter();
   const [messages, setMessages] = useState<Message[]>(initialMessages);
   const [language, setLanguage] = useState('en-IN'); // Malayalam: 'ml-IN', Hindi: 'hi-IN'
   const [location, setLocation] = useState('Detecting...');
@@ -95,27 +109,25 @@ export default function AskPage() {
       langName = 'Hindi';
     }
 
-    const aiResponse = await getAIResponse(
-      query,
-      langName,
-      location
-    );
-    
+    const aiResponse = await getAIResponse(query, langName, location);
+
     // Save to history
     const newConversation: Conversation = {
-        id: crypto.randomUUID(),
-        query: userMessage.content,
-        answer: aiResponse.content,
-        date: new Date().toISOString(),
+      id: crypto.randomUUID(),
+      query: userMessage.content,
+      answer: aiResponse.content,
+      date: new Date().toISOString(),
     };
     try {
-        const history: Conversation[] = JSON.parse(localStorage.getItem('krishi-history') || '[]');
-        history.unshift(newConversation);
-        localStorage.setItem('krishi-history', JSON.stringify(history));
+      const history: Conversation[] = JSON.parse(
+        localStorage.getItem('krishi-history') || '[]'
+      );
+      history.unshift(newConversation);
+      localStorage.setItem('krishi-history', JSON.stringify(history));
     } catch (error) {
-        console.error("Could not save to history:", error);
+      console.error('Could not save to history:', error);
     }
-    
+
     setMessages((prev) => [...prev, userMessage, aiResponse]);
   };
 
@@ -123,58 +135,94 @@ export default function AskPage() {
     <SidebarProvider>
       <Sidebar>
         <SidebarHeader>
-          <h2 className="text-lg font-semibold font-headline">Farm Context</h2>
+          <h2 className="text-lg font-semibold font-headline">Navigation</h2>
         </SidebarHeader>
-        <SidebarContent className="p-4 space-y-4">
-          <Card className="shadow-sm">
-            {farmContextImage && (
-              <Image
-                src={farmContextImage.imageUrl}
-                alt={farmContextImage.description}
-                data-ai-hint={farmContextImage.imageHint}
-                width={300}
-                height={200}
-                className="rounded-t-lg w-full h-auto object-cover"
-              />
-            )}
-            <CardHeader>
-              <CardTitle>Current Conditions</CardTitle>
-              <CardDescription>Mock data for demonstration.</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-3 text-sm">
-              <div className="flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-muted-foreground" />{' '}
-                <span>{location}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CloudSun className="w-4 h-4 text-muted-foreground" />{' '}
-                <span>Sunny, 32°C</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Wheat className="w-4 h-4 text-muted-foreground" />{' '}
-                <span>Rice, Coconut</span>
-              </div>
-            </CardContent>
-          </Card>
-          <Card className="shadow-sm">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Languages className="w-4 h-4" /> Language
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <Select value={language} onValueChange={setLanguage}>
-                <SelectTrigger>
-                  <SelectValue placeholder="Select language" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="en-IN">English</SelectItem>
-                  <SelectItem value="ml-IN">മലയാളം (Malayalam)</SelectItem>
-                  <SelectItem value="hi-IN">हिन्दी (Hindi)</SelectItem>
-                </SelectContent>
-              </Select>
-            </CardContent>
-          </Card>
+        <SidebarContent>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                onClick={() => router.push('/ask')}
+                tooltip="Ask a new question"
+                isActive
+              >
+                <MessageSquare />
+                <span>Ask Query</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                onClick={() => router.push('/history')}
+                tooltip="View past queries"
+              >
+                <History />
+                <span>Query History</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                onClick={() => router.push('/notifications')}
+                tooltip="See your notifications"
+              >
+                <Bell />
+                <span>Notifications</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+          <SidebarSeparator />
+          <div className="p-4 space-y-4">
+            <h2 className="text-lg font-semibold font-headline -mx-4 px-4 -mb-2">
+              Farm Context
+            </h2>
+            <Card className="shadow-sm">
+              {farmContextImage && (
+                <Image
+                  src={farmContextImage.imageUrl}
+                  alt={farmContextImage.description}
+                  data-ai-hint={farmContextImage.imageHint}
+                  width={300}
+                  height={200}
+                  className="rounded-t-lg w-full h-auto object-cover"
+                />
+              )}
+              <CardHeader>
+                <CardTitle>Current Conditions</CardTitle>
+                <CardDescription>Mock data for demonstration.</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-3 text-sm">
+                <div className="flex items-center gap-2">
+                  <MapPin className="w-4 h-4 text-muted-foreground" />{' '}
+                  <span>{location}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CloudSun className="w-4 h-4 text-muted-foreground" />{' '}
+                  <span>Sunny, 32°C</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Wheat className="w-4 h-4 text-muted-foreground" />{' '}
+                  <span>Rice, Coconut</span>
+                </div>
+              </CardContent>
+            </Card>
+            <Card className="shadow-sm">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Languages className="w-4 h-4" /> Language
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <Select value={language} onValueChange={setLanguage}>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select language" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="en-IN">English</SelectItem>
+                    <SelectItem value="ml-IN">മലയാളം (Malayalam)</SelectItem>
+                    <SelectItem value="hi-IN">हिन्दी (Hindi)</SelectItem>
+                  </SelectContent>
+                </Select>
+              </CardContent>
+            </Card>
+          </div>
         </SidebarContent>
       </Sidebar>
       <SidebarInset>
