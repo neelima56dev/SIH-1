@@ -85,7 +85,7 @@ export default function ContactPage() {
             style={{ backgroundImage: "linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1559523173-b3604313b5fd?q=80&w=2070&auto=format&fit=crop')" }}
           >
             <div className="max-w-4xl mx-auto">
-              <h2 className="text-2xl font-bold text-primary mb-4">
+              <h2 className="text-3xl font-bold text-primary mb-6">
                 Contact Us
               </h2>
               <Card className="shadow-lg rounded-xl">
