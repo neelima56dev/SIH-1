@@ -55,7 +55,7 @@ export default function ProfilePage() {
           <Header />
           <main
             className="flex-1 p-4 md:p-6 overflow-y-auto bg-no-repeat bg-cover bg-center"
-            style={{ backgroundImage: "url('/background-watermark.png')" }}
+            style={{ backgroundImage: "url('https://images.unsplash.com/photo-1559523173-b3604313b5fd?q=80&w=2070&auto=format&fit=crop')" }}
           >
             <div className="max-w-4xl mx-auto">
               <div className="flex justify-between items-center mb-4">
