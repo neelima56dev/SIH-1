@@ -3,6 +3,7 @@
 import { useState, useEffect, useOptimistic, useRef } from 'react';
 import { getAIResponse } from '../actions';
 import type { Message } from '../actions';
+import type { Conversation } from '@/lib/types';
 import { ChatInput } from '@/components/chat-input';
 import { ChatMessage } from '@/components/chat-message';
 import { Header } from '@/components/header';
@@ -99,6 +100,22 @@ export default function AskPage() {
       langName,
       location
     );
+    
+    // Save to history
+    const newConversation: Conversation = {
+        id: crypto.randomUUID(),
+        query: userMessage.content,
+        answer: aiResponse.content,
+        date: new Date().toISOString(),
+    };
+    try {
+        const history: Conversation[] = JSON.parse(localStorage.getItem('krishi-history') || '[]');
+        history.unshift(newConversation);
+        localStorage.setItem('krishi-history', JSON.stringify(history));
+    } catch (error) {
+        console.error("Could not save to history:", error);
+    }
+    
     setMessages((prev) => [...prev, userMessage, aiResponse]);
   };
 
