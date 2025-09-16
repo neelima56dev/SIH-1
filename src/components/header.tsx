@@ -1,6 +1,6 @@
 'use client';
 
-import { Bell, LifeBuoy, Menu } from 'lucide-react';
+import { Bell, LifeBuoy, ArrowLeft } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -15,12 +15,23 @@ import { Button } from './ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
 import { SidebarTrigger } from './ui/sidebar';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 
 export function Header() {
+  const router = useRouter();
+
   return (
     <header className="flex h-16 shrink-0 items-center justify-between border-b bg-card/80 backdrop-blur-sm px-4 md:px-6 sticky top-0 z-20">
       <div className="flex items-center gap-4">
         <SidebarTrigger className="md:hidden" />
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={() => router.back()}
+          aria-label="Go back"
+        >
+          <ArrowLeft className="h-5 w-5" />
+        </Button>
         <div className="flex items-center gap-2">
           <Image
             src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg"
