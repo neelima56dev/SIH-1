@@ -20,9 +20,8 @@ import {
 } from "@/components/ui/tooltip"
 
 const SIDEBAR_COOKIE_NAME = "sidebar_state"
-const SIDEBAR_WIDTH_COOKIE_NAME = "sidebar_width"
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7
-const SIDEBAR_WIDTH_DEFAULT = "16rem"
+const SIDEBAR_WIDTH_DEFAULT = "14rem"
 const SIDEBAR_WIDTH_MOBILE = "18rem"
 const SIDEBAR_WIDTH_ICON = "3rem"
 const SIDEBAR_KEYBOARD_SHORTCUT = "b"
@@ -293,62 +292,6 @@ const SidebarRail = React.forwardRef<
   const Comp = asChild ? Slot : "button"
   const { toggleSidebar, state, setOpen } = useSidebar()
   const wrapperRef = React.useRef<HTMLDivElement>(null)
-
-  React.useEffect(() => {
-    // Set initial width from cookie
-    const savedWidth = document.cookie
-      .split("; ")
-      .find((row) => row.startsWith(`${SIDEBAR_WIDTH_COOKIE_NAME}=`))
-      ?.split("=")[1]
-
-    if (savedWidth && wrapperRef.current?.parentElement) {
-      wrapperRef.current.parentElement.style.setProperty(
-        "--sidebar-width-dynamic",
-        savedWidth
-      )
-    }
-
-    const onMouseDown = (event: MouseEvent) => {
-      event.preventDefault()
-      document.body.style.cursor = "ew-resize"
-      document.body.style.userSelect = "none"
-
-      const onMouseMove = (event: MouseEvent) => {
-        const newWidth = event.clientX
-        const minWidth = 192 // 12rem
-        const maxWidth = 320 // 20rem
-
-        if (newWidth >= minWidth && newWidth <= maxWidth) {
-          if (wrapperRef.current?.parentElement) {
-            const newWidthInRem = `${newWidth / 16}rem`
-            wrapperRef.current.parentElement.style.setProperty(
-              "--sidebar-width-dynamic",
-              newWidthInRem
-            )
-            // Save width to cookie
-            document.cookie = `${SIDEBAR_WIDTH_COOKIE_NAME}=${newWidthInRem}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`
-          }
-        }
-      }
-
-      const onMouseUp = () => {
-        document.body.style.cursor = ""
-        document.body.style.userSelect = ""
-        document.removeEventListener("mousemove", onMouseMove)
-        document.removeEventListener("mouseup", onMouseUp)
-      }
-
-      document.addEventListener("mousemove", onMouseMove)
-      document.addEventListener("mouseup", onMouseUp)
-    }
-
-    const rail = (ref as React.RefObject<HTMLButtonElement>)?.current
-    rail?.addEventListener("mousedown", onMouseDown)
-
-    return () => {
-      rail?.removeEventListener("mousedown", onMouseDown)
-    }
-  }, [ref])
 
   return (
     <div className="absolute inset-y-0 -right-2 w-4 z-20" ref={wrapperRef}>
