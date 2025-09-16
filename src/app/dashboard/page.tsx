@@ -43,14 +43,14 @@ const DashboardCard = ({
   onClick: () => void;
 }) => (
   <Card
-    className="hover:bg-accent/10 transition-colors cursor-pointer group shadow-md rounded-xl"
+    className="hover:bg-accent/10 transition-colors cursor-pointer group shadow-lg rounded-xl"
     onClick={onClick}
   >
     <CardHeader>
       <div className="flex flex-col items-center text-center gap-4">
         <div className="bg-primary/10 text-primary p-4 rounded-full">{icon}</div>
         <div>
-          <CardTitle className="text-lg font-bold">{title}</CardTitle>
+          <CardTitle className="text-xl font-bold">{title}</CardTitle>
           <CardDescription className="text-sm mt-1">
             {description}
           </CardDescription>
@@ -120,15 +120,15 @@ export default function DashboardPage() {
         </SidebarContent>
       </Sidebar>
       <SidebarInset>
-        <div className="flex flex-col h-screen bg-no-repeat bg-cover bg-center" style={{backgroundImage: "linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1559523173-b3604313b5fd?q=80&w=2070&auto=format&fit=crop')"}}>
+        <div className="flex flex-col h-screen bg-no-repeat bg-cover bg-center" style={{backgroundImage: "linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1559523173-b3604313b5fd?q=80&w=2070&auto=format&fit=crop')"}}>
           <Header />
           <main className="flex-1 p-4 md:p-8 overflow-y-auto">
             <div className="max-w-6xl mx-auto">
                <div className="text-center mb-12">
-                 <h2 className="text-3xl font-bold text-primary mb-2">
+                 <h2 className="text-4xl font-bold text-primary-foreground mb-2">
                     Welcome to KrishiMitra!
                   </h2>
-                  <p className="text-muted-foreground">
+                  <p className="text-lg text-muted-foreground">
                     Your smart farming assistant. How can we help you today?
                   </p>
                </div>
@@ -136,31 +136,31 @@ export default function DashboardPage() {
                 <DashboardCard
                   title="Ask a Query"
                   description="Get instant AI-powered advice."
-                  icon={<MessageSquare className="h-8 w-8" />}
+                  icon={<MessageSquare className="h-10 w-10" />}
                   onClick={() => router.push('/ask')}
                 />
                 <DashboardCard
                   title="Query History"
                   description="Review your past conversations."
-                  icon={<History className="h-8 w-8" />}
+                  icon={<History className="h-10 w-10" />}
                   onClick={() => router.push('/history')}
                 />
                 <DashboardCard
                   title="Notifications"
                   description="Check alerts and updates."
-                  icon={<Bell className="h-8 w-8" />}
+                  icon={<Bell className="h-10 w-10" />}
                   onClick={() => router.push('/notifications')}
                 />
                  <DashboardCard
                   title="Profile"
                   description="Manage your details."
-                  icon={<User className="h-8 w-8" />}
+                  icon={<User className="h-10 w-10" />}
                   onClick={() => router.push('/profile')}
                 />
                 <DashboardCard
                   title="Contact"
                   description="Find contact details."
-                  icon={<Phone className="h-8 w-8" />}
+                  icon={<Phone className="h-10 w-10" />}
                   onClick={() => router.push('/contact')}
                 />
               </div>
