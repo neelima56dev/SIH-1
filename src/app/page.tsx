@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -34,17 +35,46 @@ export default function LoginPage() {
     router.push('/dashboard');
   };
 
+  const emblemVariants = {
+    hidden: { opacity: 0, x: '100vw' },
+    visible: {
+      opacity: 1,
+      x: 0,
+      transition: {
+        type: 'spring',
+        stiffness: 50,
+        delay: 0.3,
+        ease: 'easeOut',
+      },
+    },
+    exit: {
+      opacity: 0,
+      x: '100vw',
+      transition: {
+        ease: 'easeIn',
+        duration: 0.5,
+      },
+    },
+  };
+
   return (
     <div className="flex items-center justify-center min-h-screen bg-background p-4 bg-no-repeat bg-cover bg-center" style={{backgroundImage: "linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1560493676-04071c5f467b?q=80&w=1974&auto=format&fit=crop')"}}>
-      <Card className="w-full max-w-sm shadow-lg rounded-xl">
+      <Card className="w-full max-w-sm shadow-lg rounded-xl overflow-hidden">
         <CardHeader className="items-center text-center">
-          <Image
-            src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg"
-            alt="Emblem of India"
-            width={50}
-            height={50}
-            className="mb-4"
-          />
+          <motion.div
+            variants={emblemVariants}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+          >
+            <Image
+              src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg"
+              alt="Emblem of India"
+              width={50}
+              height={50}
+              className="mb-4"
+            />
+          </motion.div>
           <CardTitle className="text-2xl font-bold tracking-tight text-primary">
             KrishiMitra
           </CardTitle>
