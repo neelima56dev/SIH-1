@@ -34,22 +34,21 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-background">
-      <Card className="w-full max-w-sm">
-        <CardHeader className="items-center">
-          <div className="flex items-center gap-2 mb-2">
-            <Leaf className="h-8 w-8 text-primary" />
-            <h1 className="text-2xl font-bold tracking-tight font-headline">
-              Krishi Sahayak
-            </h1>
+    <div className="flex items-center justify-center min-h-screen bg-background p-4">
+      <Card className="w-full max-w-sm shadow-lg">
+        <CardHeader className="items-center text-center">
+          <div className="flex items-center gap-2 mb-2 bg-primary/10 text-primary p-3 rounded-full">
+            <Leaf className="h-8 w-8" />
           </div>
-          <CardTitle>Welcome Back</CardTitle>
+          <CardTitle className="text-2xl font-bold tracking-tight">
+            Krishi Sahayak
+          </CardTitle>
           <CardDescription>
-            Select your language and enter your phone number.
+            Your AI Farming Assistant. Please log in to continue.
           </CardDescription>
         </CardHeader>
         <form onSubmit={handleLogin}>
-          <CardContent className="space-y-4">
+          <CardContent className="space-y-4 px-6">
             <div className="space-y-2">
               <Label htmlFor="language">Language</Label>
               <Select value={language} onValueChange={setLanguage}>
@@ -80,7 +79,7 @@ export default function LoginPage() {
               <Input id="otp" type="text" placeholder="Enter OTP" required />
             </div>
           </CardContent>
-          <CardFooter>
+          <CardFooter className="px-6 pb-6">
             <Button type="submit" className="w-full">
               Login
             </Button>

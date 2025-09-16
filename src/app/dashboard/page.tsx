@@ -1,76 +1,128 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 import {
   Card,
   CardContent,
+  CardDescription,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
 import { Header } from '@/components/header';
-import { MessageSquare, History, Bell } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { MessageSquare, History, Bell, ArrowRight } from 'lucide-react';
 import { Sidebar, SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const DashboardCard = ({
   title,
+  description,
   icon,
   onClick,
 }: {
   title: string;
+  description: string;
   icon: React.ReactNode;
   onClick: () => void;
 }) => (
   <Card
-    className="hover:bg-accent hover:text-accent-foreground transition-colors cursor-pointer"
+    className="hover:bg-accent/10 transition-colors cursor-pointer group"
     onClick={onClick}
   >
-    <CardHeader className="flex flex-row items-center justify-between pb-2">
-      <CardTitle className="text-sm font-medium">{title}</CardTitle>
-      {icon}
+    <CardHeader>
+      <div className="flex items-center gap-4">
+        <div className="bg-primary/10 text-primary p-3 rounded-lg">{icon}</div>
+        <div>
+          <CardTitle className="text-lg">{title}</CardTitle>
+          <CardDescription className="text-sm mt-1">
+            {description}
+          </CardDescription>
+        </div>
+      </div>
     </CardHeader>
     <CardContent>
-      <div className="text-2xl font-bold">...</div>
+      <Button variant="link" className="p-0">
+        Go to {title} <ArrowRight className="ml-2 h-4 w-4" />
+      </Button>
     </CardContent>
   </Card>
 );
 
 export default function DashboardPage() {
   const router = useRouter();
+  const heroImage = PlaceHolderImages.find((p) => p.id === 'dashboard-hero');
 
   return (
     <SidebarProvider>
-        <Sidebar>
-        </Sidebar>
-        <SidebarInset>
-            <div className="flex flex-col h-screen">
-                <Header />
-                <main className="flex-1 p-4 md:p-6">
-                <div className="max-w-6xl mx-auto">
-                    <h2 className="text-2xl font-bold mb-4">Dashboard</h2>
-                    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                    <DashboardCard
-                        title="Ask a Query"
-                        icon={<MessageSquare className="h-4 w-4 text-muted-foreground" />}
-                        onClick={() => router.push('/ask')}
-                    />
-                    <DashboardCard
-                        title="Query History"
-                        icon={<History className="h-4 w-4 text-muted-foreground" />}
-                        onClick={() => router.push('/history')}
-                    />
-                    <DashboardCard
-                        title="Notifications"
-                        icon={<Bell className="h-4 w-4 text-muted-foreground" />}
-                        onClick={() => {
-                        /* Placeholder for notifications functionality */
-                        }}
-                    />
+      <Sidebar></Sidebar>
+      <SidebarInset>
+        <div className="flex flex-col h-screen">
+          <Header />
+          <main className="flex-1 p-4 md:p-8 overflow-y-auto">
+            <div className="max-w-6xl mx-auto">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div className="lg:col-span-2">
+                  <Card className="bg-primary/5 border-primary/20 overflow-hidden">
+                    <div className="grid grid-cols-1 md:grid-cols-2 items-center">
+                      <div className="p-8">
+                        <h2 className="text-3xl font-bold text-primary-dark mb-2">
+                          Welcome, Farmer!
+                        </h2>
+                        <p className="text-muted-foreground mb-6">
+                          Your AI-powered agricultural assistant is ready to help
+                          you.
+                        </p>
+                        <Button
+                          size="lg"
+                          onClick={() => router.push('/ask')}
+                          className="bg-primary hover:bg-primary/90 text-primary-foreground"
+                        >
+                          Ask a New Query
+                          <ArrowRight className="ml-2" />
+                        </Button>
+                      </div>
+                      <div className="relative h-48 md:h-full">
+                        {heroImage && (
+                          <Image
+                            src={heroImage.imageUrl}
+                            alt={heroImage.description}
+                            data-ai-hint={heroImage.imageHint}
+                            fill
+                            className="object-cover"
+                          />
+                        )}
+                      </div>
                     </div>
+                  </Card>
                 </div>
-                </main>
+                <div className="space-y-4">
+                  <DashboardCard
+                    title="Ask a Query"
+                    description="Get instant AI-powered advice."
+                    icon={<MessageSquare className="h-6 w-6" />}
+                    onClick={() => router.push('/ask')}
+                  />
+                  <DashboardCard
+                    title="Query History"
+                    description="Review your past conversations."
+                    icon={<History className="h-6 w-6" />}
+                    onClick={() => router.push('/history')}
+                  />
+                  <DashboardCard
+                    title="Notifications"
+                    description="Check alerts and updates."
+                    icon={<Bell className="h-6 w-6" />}
+                    onClick={() => {
+                      /* Placeholder */
+                    }}
+                  />
+                </div>
+              </div>
             </div>
-        </SidebarInset>
+          </main>
+        </div>
+      </SidebarInset>
     </SidebarProvider>
-
   );
 }

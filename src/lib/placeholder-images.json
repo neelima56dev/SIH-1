@@ -12,6 +12,12 @@
       "description": "A lush green farm.",
       "imageUrl": "https://picsum.photos/seed/krishi2/300/200",
       "imageHint": "farm landscape"
+    },
+    {
+      "id": "dashboard-hero",
+      "description": "A vibrant image of a healthy farm with modern technology.",
+      "imageUrl": "https://picsum.photos/seed/krishi3/600/400",
+      "imageHint": "modern farm"
     }
   ]
 }
