@@ -1,18 +1,18 @@
 'use client';
 
-import { useState, useEffect, useOptimistic, useRef } from 'react';
-import { getAIResponse } from './actions';
-import type { Message } from './actions';
-import { ChatInput } from '@/components/chat-input';
-import { ChatMessage } from '@/components/chat-message';
-import { Header } from '@/components/header';
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { Button } from '@/components/ui/button';
 import {
-  Sidebar,
-  SidebarContent,
-  SidebarHeader,
-  SidebarInset,
-  SidebarProvider,
-} from '@/components/ui/sidebar';
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   Select,
   SelectContent,
@@ -20,158 +20,73 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
-import { MapPin, CloudSun, Wheat, Languages } from 'lucide-react';
-import Image from 'next/image';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Leaf, Phone } from 'lucide-react';
 
-const initialMessages: Message[] = [
-  {
-    id: 'init',
-    role: 'ai',
-    content:
-      'Hello! I am Krishi Sahayak, your AI assistant for farming. How can I help you today? You can ask me in English or Malayalam.',
-  },
-];
+export default function LoginPage() {
+  const [language, setLanguage] = useState('en');
+  const router = useRouter();
 
-export default function Home() {
-  const [messages, setMessages] = useState<Message[]>(initialMessages);
-  const [language, setLanguage] = useState('en-IN'); // Malayalam: 'ml-IN'
-  const [location, setLocation] = useState('Detecting...');
-  const [optimisticMessages, addOptimisticMessage] = useOptimistic<
-    Message[],
-    Message
-  >(messages, (state, newMessage) => [...state, newMessage]);
-  const farmContextImage = PlaceHolderImages.find(
-    (p) => p.id === 'farm-context-image'
-  );
-  const formRef = useRef<HTMLFormElement>(null);
-  const scrollAreaRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        const { latitude, longitude } = position.coords;
-        setLocation(
-          `Lat: ${latitude.toFixed(2)}, Lon: ${longitude.toFixed(2)}`
-        );
-      },
-      () => {
-        setLocation('Permission denied');
-      }
-    );
-  }, []);
-
-  useEffect(() => {
-    if (scrollAreaRef.current) {
-      scrollAreaRef.current.scrollTop = scrollAreaRef.current.scrollHeight;
-    }
-  }, [optimisticMessages]);
-
-  const handleFormAction = async (formData: FormData) => {
-    const query = formData.get('query') as string;
-    if (!query.trim()) return;
-
-    const userMessage: Message = {
-      id: crypto.randomUUID(),
-      role: 'user',
-      content: query,
-    };
-
-    addOptimisticMessage(userMessage);
-    formRef.current?.reset();
-
-    const aiResponse = await getAIResponse(
-      query,
-      language === 'en-IN' ? 'English' : 'Malayalam',
-      location
-    );
-    setMessages((prev) => [...prev, userMessage, aiResponse]);
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    // In a real app, you would handle OTP verification here.
+    // For this prototype, we'll just navigate to the dashboard.
+    router.push('/dashboard');
   };
 
   return (
-    <SidebarProvider>
-      <Sidebar>
-        <SidebarHeader>
-          <h2 className="text-lg font-semibold font-headline">Farm Context</h2>
-        </SidebarHeader>
-        <SidebarContent className="p-4 space-y-4">
-          <Card className="shadow-sm">
-            {farmContextImage && (
-              <Image
-                src={farmContextImage.imageUrl}
-                alt={farmContextImage.description}
-                data-ai-hint={farmContextImage.imageHint}
-                width={300}
-                height={200}
-                className="rounded-t-lg w-full h-auto object-cover"
-              />
-            )}
-            <CardHeader>
-              <CardTitle>Current Conditions</CardTitle>
-              <CardDescription>Mock data for demonstration.</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-3 text-sm">
-              <div className="flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-muted-foreground" />{' '}
-                <span>{location}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CloudSun className="w-4 h-4 text-muted-foreground" />{' '}
-                <span>Sunny, 32°C</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Wheat className="w-4 h-4 text-muted-foreground" />{' '}
-                <span>Rice, Coconut</span>
-              </div>
-            </CardContent>
-          </Card>
-          <Card className="shadow-sm">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Languages className="w-4 h-4" /> Language
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
+    <div className="flex items-center justify-center min-h-screen bg-background">
+      <Card className="w-full max-w-sm">
+        <CardHeader className="items-center">
+          <div className="flex items-center gap-2 mb-2">
+            <Leaf className="h-8 w-8 text-primary" />
+            <h1 className="text-2xl font-bold tracking-tight font-headline">
+              Krishi Sahayak
+            </h1>
+          </div>
+          <CardTitle>Welcome Back</CardTitle>
+          <CardDescription>
+            Select your language and enter your phone number.
+          </CardDescription>
+        </CardHeader>
+        <form onSubmit={handleLogin}>
+          <CardContent className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="language">Language</Label>
               <Select value={language} onValueChange={setLanguage}>
-                <SelectTrigger>
+                <SelectTrigger id="language">
                   <SelectValue placeholder="Select language" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="en-IN">English</SelectItem>
-                  <SelectItem value="ml-IN">മലയാളം (Malayalam)</SelectItem>
+                  <SelectItem value="en">English</SelectItem>
+                  <SelectItem value="ml">മലയാളം (Malayalam)</SelectItem>
                 </SelectContent>
               </Select>
-            </CardContent>
-          </Card>
-        </SidebarContent>
-      </Sidebar>
-      <SidebarInset>
-        <div className="flex flex-col h-screen">
-          <Header />
-          <main
-            ref={scrollAreaRef}
-            className="flex-1 overflow-y-auto p-4 md:p-6"
-          >
-            <div className="space-y-8 max-w-4xl mx-auto">
-              {optimisticMessages.map((msg) => (
-                <ChatMessage key={msg.id} message={msg} />
-              ))}
             </div>
-          </main>
-          <div className="p-4 md:p-6 bg-card/80 border-t backdrop-blur-sm sticky bottom-0">
-            <div className="max-w-4xl mx-auto">
-              <ChatInput action={handleFormAction} ref={formRef} />
+            <div className="space-y-2">
+              <Label htmlFor="phone">Phone Number</Label>
+              <div className="relative">
+                <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input
+                  id="phone"
+                  type="tel"
+                  placeholder="Enter your phone number"
+                  required
+                  className="pl-10"
+                />
+              </div>
             </div>
-          </div>
-        </div>
-      </SidebarInset>
-    </SidebarProvider>
+            <div className="space-y-2">
+              <Label htmlFor="otp">OTP</Label>
+              <Input id="otp" type="text" placeholder="Enter OTP" required />
+            </div>
+          </CardContent>
+          <CardFooter>
+            <Button type="submit" className="w-full">
+              Login
+            </Button>
+          </CardFooter>
+        </form>
+      </Card>
+    </div>
   );
 }
