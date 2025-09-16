@@ -1,10 +1,11 @@
 'use client';
 
-import { ImageUp, Mic, Send, LoaderCircle } from 'lucide-react';
+import { ImageUp, Mic, Send, LoaderCircle, Square } from 'lucide-react';
 import { Button } from './ui/button';
 import { Textarea } from './ui/textarea';
-import { forwardRef, type ComponentProps } from 'react';
+import { forwardRef, type ComponentProps, useState, useRef } from 'react';
 import { useFormStatus } from 'react-dom';
+import { useToast } from '@/hooks/use-toast';
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -22,12 +23,69 @@ function SubmitButton() {
 
 const ChatInput = forwardRef<HTMLFormElement, ComponentProps<'form'>>(
   (props, ref) => {
+    const { toast } = useToast();
+    const [isRecording, setIsRecording] = useState(false);
+    const recognitionRef = useRef<any>(null);
+
+    const handleVoiceInput = () => {
+      const SpeechRecognition =
+        window.SpeechRecognition || window.webkitSpeechRecognition;
+
+      if (!SpeechRecognition) {
+        toast({
+          title: 'Unsupported Feature',
+          description: 'Your browser does not support voice recognition.',
+          variant: 'destructive',
+        });
+        return;
+      }
+
+      if (isRecording) {
+        recognitionRef.current?.stop();
+        return;
+      }
+      
+      const recognition = new SpeechRecognition();
+      recognitionRef.current = recognition;
+      recognition.continuous = false;
+      recognition.interimResults = false;
+      recognition.lang = 'en-US';
+
+      recognition.onstart = () => {
+        setIsRecording(true);
+      };
+
+      recognition.onend = () => {
+        setIsRecording(false);
+      };
+
+      recognition.onerror = (event) => {
+        console.error('Speech recognition error:', event.error);
+        toast({
+          title: 'Voice Error',
+          description: 'Something went wrong with voice recognition. Please try again.',
+          variant: 'destructive',
+        });
+        setIsRecording(false);
+      };
+      
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        const form = (ref as React.RefObject<HTMLFormElement>)?.current;
+        if (form) {
+            const textarea = form.querySelector('textarea[name="query"]') as HTMLTextAreaElement;
+            if(textarea) {
+                textarea.value = transcript;
+            }
+        }
+      };
+
+      recognition.start();
+
+    };
+
     return (
-      <form
-        {...props}
-        ref={ref}
-        className="relative"
-      >
+      <form {...props} ref={ref} className="relative">
         <Textarea
           name="query"
           placeholder="Ask about your crops, pests, or soil..."
@@ -58,11 +116,12 @@ const ChatInput = forwardRef<HTMLFormElement, ComponentProps<'form'>>(
           </Button>
           <Button
             type="button"
-            variant="ghost"
+            variant={isRecording ? 'destructive' : 'ghost'}
             size="icon"
-            aria-label="Use voice"
+            aria-label={isRecording ? 'Stop recording' : 'Use voice'}
+            onClick={handleVoiceInput}
           >
-            <Mic />
+            {isRecording ? <Square /> : <Mic />}
           </Button>
           <SubmitButton />
         </div>
