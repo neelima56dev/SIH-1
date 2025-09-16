@@ -1,3 +1,17 @@
+
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "ai-response-image",
+      "description": "A diagram of a plant.",
+      "imageUrl": "https://picsum.photos/seed/krishi1/400/300",
+      "imageHint": "plant diagram"
+    },
+    {
+      "id": "farm-context-image",
+      "description": "A lush green farm.",
+      "imageUrl": "https://picsum.photos/seed/krishi2/300/200",
+      "imageHint": "farm landscape"
+    }
+  ]
 }
