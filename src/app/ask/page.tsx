@@ -236,7 +236,7 @@ export default function AskPage() {
         </SidebarContent>
       </Sidebar>
       <SidebarInset>
-        <div className="flex flex-col h-screen bg-no-repeat bg-cover bg-center" style={{backgroundImage: "url('https://images.unsplash.com/photo-1492496913981-4c02a8a0a953?q=80&w=2070&auto=format&fit=crop')"}}>
+        <div className="flex flex-col h-screen bg-no-repeat bg-cover bg-center" style={{backgroundImage: "url('https://images.unsplash.com/photo-1523741543316-beb7fc7023d8?q=80&w=1974&auto=format&fit=crop')"}}>
           <Header />
           <main
             ref={scrollAreaRef}
