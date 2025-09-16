@@ -42,6 +42,7 @@ import {
   Bell,
   MessageSquare,
   User,
+  Phone,
 } from 'lucide-react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -176,6 +177,15 @@ export default function AskPage() {
                 <User />
                 <span>Profile</span>
               </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+                <SidebarMenuButton
+                    onClick={() => router.push('/contact')}
+                    tooltip="Contact Information"
+                >
+                    <Phone />
+                    <span>Contact</span>
+                </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
           <SidebarSeparator />

@@ -1,0 +1,133 @@
+
+'use client';
+
+import { Header } from '@/components/header';
+import {
+  Sidebar,
+  SidebarInset,
+  SidebarProvider,
+} from '@/components/ui/sidebar';
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import { Phone, Mail, MapPin } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarHeader, SidebarContent, SidebarSeparator } from '@/components/ui/sidebar';
+import { MessageSquare, History, Bell, User } from 'lucide-react';
+
+export default function ContactPage() {
+    const router = useRouter();
+  return (
+    <SidebarProvider>
+      <Sidebar>
+        <SidebarHeader>
+          <h2 className="text-lg font-semibold font-headline">Navigation</h2>
+        </SidebarHeader>
+        <SidebarContent>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                onClick={() => router.push('/ask')}
+                tooltip="Ask a new question"
+              >
+                <MessageSquare />
+                <span>Ask Query</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                onClick={() => router.push('/history')}
+                tooltip="View past queries"
+              >
+                <History />
+                <span>Query History</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                onClick={() => router.push('/notifications')}
+                tooltip="See your notifications"
+              >
+                <Bell />
+                <span>Notifications</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+             <SidebarMenuItem>
+              <SidebarMenuButton
+                onClick={() => router.push('/profile')}
+                tooltip="View your profile"
+              >
+                <User />
+                <span>Profile</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+                <SidebarMenuButton
+                    onClick={() => router.push('/contact')}
+                    tooltip="Contact Information"
+                    isActive
+                >
+                    <Phone />
+                    <span>Contact</span>
+                </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarContent>
+      </Sidebar>
+      <SidebarInset>
+        <div className="flex flex-col h-screen">
+          <Header />
+          <main
+            className="flex-1 p-4 md:p-6 overflow-y-auto bg-no-repeat bg-cover bg-center"
+            style={{ backgroundImage: "linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1559523173-b3604313b5fd?q=80&w=2070&auto=format&fit=crop')" }}
+          >
+            <div className="max-w-4xl mx-auto">
+              <h2 className="text-2xl font-bold text-primary mb-4">
+                Contact Us
+              </h2>
+              <Card className="shadow-lg rounded-xl">
+                <CardHeader>
+                  <CardTitle>Agriculture Office Contact Details</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="flex items-center gap-4">
+                    <MapPin className="w-6 h-6 text-primary" />
+                    <div>
+                      <h3 className="font-semibold">Address</h3>
+                      <p className="text-muted-foreground">
+                        Krishi Bhavan, Near Civil Station,
+                        <br />
+                        Anytown, Kerala - 682030
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <Phone className="w-6 h-6 text-primary" />
+                    <div>
+                      <h3 className="font-semibold">Phone</h3>
+                      <p className="text-muted-foreground">
+                        +91-484-242-2242
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <Mail className="w-6 h-6 text-primary" />
+                    <div>
+                      <h3 className="font-semibold">Email</h3>
+                      <p className="text-muted-foreground">
+                        contact@krishibhavan.gov.in
+                      </p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </main>
+        </div>
+      </SidebarInset>
+    </SidebarProvider>
+  );
+}

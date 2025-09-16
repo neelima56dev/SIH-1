@@ -17,6 +17,7 @@ import {
   Bell,
   ArrowRight,
   User,
+  Phone,
 } from 'lucide-react';
 import {
   Sidebar,
@@ -106,6 +107,15 @@ export default function DashboardPage() {
                 <span>Profile</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
+            <SidebarMenuItem>
+                <SidebarMenuButton
+                    onClick={() => router.push('/contact')}
+                    tooltip="Contact Information"
+                >
+                    <Phone />
+                    <span>Contact</span>
+                </SidebarMenuButton>
+            </SidebarMenuItem>
           </SidebarMenu>
         </SidebarContent>
       </Sidebar>
@@ -122,7 +132,7 @@ export default function DashboardPage() {
                     Your smart farming assistant. How can we help you today?
                   </p>
                </div>
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+              <div className="grid grid-cols-2 lg:grid-cols-5 gap-6">
                 <DashboardCard
                   title="Ask a Query"
                   description="Get instant AI-powered advice."
@@ -146,6 +156,12 @@ export default function DashboardPage() {
                   description="Manage your details."
                   icon={<User className="h-8 w-8" />}
                   onClick={() => router.push('/profile')}
+                />
+                <DashboardCard
+                  title="Contact"
+                  description="Find contact details."
+                  icon={<Phone className="h-8 w-8" />}
+                  onClick={() => router.push('/contact')}
                 />
               </div>
             </div>
