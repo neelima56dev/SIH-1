@@ -12,7 +12,16 @@ import {
 import { Header } from '@/components/header';
 import { Button } from '@/components/ui/button';
 import { MessageSquare, History, Bell, ArrowRight } from 'lucide-react';
-import { Sidebar, SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarHeader,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuItem,
+  SidebarMenuButton,
+  SidebarProvider,
+} from '@/components/ui/sidebar';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const DashboardCard = ({
@@ -55,7 +64,42 @@ export default function DashboardPage() {
 
   return (
     <SidebarProvider>
-      <Sidebar></Sidebar>
+      <Sidebar>
+        <SidebarHeader>
+          <h2 className="text-lg font-semibold font-headline">Navigation</h2>
+        </SidebarHeader>
+        <SidebarContent>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                onClick={() => router.push('/ask')}
+                tooltip="Ask a new question"
+              >
+                <MessageSquare />
+                <span>Ask Query</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                onClick={() => router.push('/history')}
+                tooltip="View past queries"
+              >
+                <History />
+                <span>Query History</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                onClick={() => router.push('/notifications')}
+                tooltip="See your notifications"
+              >
+                <Bell />
+                <span>Notifications</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarContent>
+      </Sidebar>
       <SidebarInset>
         <div className="flex flex-col h-screen">
           <Header />
@@ -113,9 +157,7 @@ export default function DashboardPage() {
                     title="Notifications"
                     description="Check alerts and updates."
                     icon={<Bell className="h-6 w-6" />}
-                    onClick={() => {
-                      /* Placeholder */
-                    }}
+                    onClick={() => router.push('/notifications')}
                   />
                 </div>
               </div>
