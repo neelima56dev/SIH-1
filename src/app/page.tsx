@@ -20,7 +20,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Leaf, Phone } from 'lucide-react';
+import { Phone } from 'lucide-react';
+import Image from 'next/image';
 
 export default function LoginPage() {
   const [language, setLanguage] = useState('en');
@@ -37,9 +38,13 @@ export default function LoginPage() {
     <div className="flex items-center justify-center min-h-screen bg-background p-4">
       <Card className="w-full max-w-sm shadow-lg">
         <CardHeader className="items-center text-center">
-          <div className="flex items-center gap-2 mb-2 bg-primary/10 text-primary p-3 rounded-full">
-            <Leaf className="h-8 w-8" />
-          </div>
+          <Image
+            src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg"
+            alt="Emblem of India"
+            width={50}
+            height={50}
+            className="mb-4"
+          />
           <CardTitle className="text-2xl font-bold tracking-tight">
             Krishi Sahayak
           </CardTitle>

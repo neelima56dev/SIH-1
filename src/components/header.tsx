@@ -1,6 +1,6 @@
 'use client';
 
-import { Bell, Leaf, LifeBuoy } from 'lucide-react';
+import { Bell, LifeBuoy, Menu } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -14,6 +14,7 @@ import {
 import { Button } from './ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
 import { SidebarTrigger } from './ui/sidebar';
+import Image from 'next/image';
 
 export function Header() {
   return (
@@ -21,7 +22,12 @@ export function Header() {
       <div className="flex items-center gap-4">
         <SidebarTrigger className="md:hidden" />
         <div className="flex items-center gap-2">
-          <Leaf className="h-7 w-7 text-primary" />
+          <Image
+            src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg"
+            alt="Emblem of India"
+            width={32}
+            height={32}
+          />
           <h1 className="text-xl font-bold tracking-tight font-headline">
             Krishi Sahayak
           </h1>
