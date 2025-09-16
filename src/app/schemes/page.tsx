@@ -18,11 +18,13 @@ import {
   CardHeader,
   CardTitle,
   CardDescription,
+  CardFooter,
 } from '@/components/ui/card';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useRouter } from 'next/navigation';
-import { MessageSquare, History, Bell, User, Phone, BookOpenCheck } from 'lucide-react';
+import { MessageSquare, History, Bell, User, Phone, BookOpenCheck, ArrowRight } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 
 const schemes = [
@@ -30,19 +32,36 @@ const schemes = [
     id: 'pm-kisan',
     title: 'PM-KISAN Scheme',
     description: 'A government of India initiative that provides income support of up to ₹6,000 per year to all small and marginal farmer families.',
-    imageId: 'scheme-pm-kisan'
+    imageId: 'scheme-pm-kisan',
+    url: 'https://pmkisan.gov.in/'
   },
   {
     id: 'soil-health-card',
     title: 'Soil Health Card Scheme',
     description: 'A scheme to provide every farmer with a soil health card, which will contain soil nutrient status of his/her holding and advice on the dosage of fertilizers.',
-    imageId: 'scheme-soil-health-card'
+    imageId: 'scheme-soil-health-card',
+    url: 'https://soilhealth.dac.gov.in/'
   },
   {
     id: 'pm-fasal-bima',
     title: 'Pradhan Mantri Fasal Bima Yojana',
     description: 'An insurance service for farmers for their yields. It aims to provide a comprehensive insurance cover against failure of the crop thus helping in stabilising the income of the farmers.',
-    imageId: 'scheme-pm-fasal-bima'
+    imageId: 'scheme-pm-fasal-bima',
+    url: 'https://pmfby.gov.in/'
+  },
+  {
+    id: 'rashtriya-krishi-vikas-yojana',
+    title: 'Rashtriya Krishi Vikas Yojana (RKVY)',
+    description: 'This scheme aims to achieve 4% annual growth in the agriculture sector by ensuring a holistic development of agriculture and allied sectors.',
+    imageId: 'scheme-rkv',
+    url: 'https://rkvy.nic.in/'
+  },
+  {
+    id: 'national-mission-for-sustainable-agriculture',
+    title: 'National Mission for Sustainable Agriculture (NMSA)',
+    description: 'NMSA aims to enhance agricultural productivity especially in rainfed areas focusing on integrated farming, water use efficiency, soil health management and synergizing resource conservation.',
+    imageId: 'scheme-nmsa',
+    url: 'https://nmsa.dac.gov.in/'
   }
 ]
 
@@ -126,7 +145,7 @@ export default function SchemesPage() {
                 {schemes.map((scheme) => {
                     const image = PlaceHolderImages.find(p => p.id === scheme.imageId);
                     return (
-                        <Card key={scheme.id} className="shadow-lg rounded-xl overflow-hidden">
+                        <Card key={scheme.id} className="shadow-lg rounded-xl overflow-hidden flex flex-col">
                             {image && (
                                 <Image
                                     src={image.imageUrl}
@@ -137,12 +156,21 @@ export default function SchemesPage() {
                                     className="w-full h-48 object-cover"
                                 />
                             )}
-                            <CardHeader>
-                                <CardTitle>{scheme.title}</CardTitle>
-                            </CardHeader>
-                            <CardContent>
-                                <CardDescription>{scheme.description}</CardDescription>
-                            </CardContent>
+                            <div className='flex flex-col flex-grow'>
+                                <CardHeader>
+                                    <CardTitle>{scheme.title}</CardTitle>
+                                </CardHeader>
+                                <CardContent className='flex-grow'>
+                                    <CardDescription>{scheme.description}</CardDescription>
+                                </CardContent>
+                                <CardFooter>
+                                    <Button asChild variant="link" className='px-0'>
+                                        <a href={scheme.url} target='_blank' rel='noopener noreferrer'>
+                                            Learn More <ArrowRight className='ml-2 h-4 w-4'/>
+                                        </a>
+                                    </Button>
+                                </CardFooter>
+                            </div>
                         </Card>
                     )
                 })}

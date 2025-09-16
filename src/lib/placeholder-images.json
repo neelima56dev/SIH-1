@@ -36,6 +36,18 @@
       "description": "Crops in a field.",
       "imageUrl": "https://picsum.photos/seed/scheme3/400/200",
       "imageHint": "crop field"
+    },
+    {
+      "id": "scheme-rkv",
+      "description": "Holistic agriculture development.",
+      "imageUrl": "https://picsum.photos/seed/scheme4/400/200",
+      "imageHint": "agriculture development"
+    },
+    {
+      "id": "scheme-nmsa",
+      "description": "Sustainable agriculture practices.",
+      "imageUrl": "https://picsum.photos/seed/scheme5/400/200",
+      "imageHint": "sustainable agriculture"
     }
   ]
 }
