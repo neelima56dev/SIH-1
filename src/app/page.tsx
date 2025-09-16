@@ -53,6 +53,7 @@ export default function LoginPage() {
       transition: {
         ease: 'easeIn',
         duration: 0.5,
+        delay: 1.5,
       },
     },
   };
@@ -64,8 +65,7 @@ export default function LoginPage() {
           <motion.div
             variants={emblemVariants}
             initial="hidden"
-            animate="visible"
-            exit="exit"
+            animate={["visible", "exit"]}
           >
             <Image
               src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg"
