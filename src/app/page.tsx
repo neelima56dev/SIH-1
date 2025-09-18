@@ -41,7 +41,7 @@ export default function LoginPage() {
 
   useEffect(() => {
     // Set up reCAPTCHA verifier
-    if (!window.recaptchaVerifier) {
+    if (typeof window !== 'undefined' && !window.recaptchaVerifier) {
       window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
         'size': 'invisible',
         'callback': (response: any) => {
@@ -82,6 +82,12 @@ export default function LoginPage() {
         description: t('login.otpFailedDescription'),
         variant: 'destructive',
       });
+       // Reset reCAPTCHA
+      if (typeof window !== 'undefined' && window.recaptchaVerifier) {
+        window.recaptchaVerifier.render().then((widgetId: any) => {
+          window.grecaptcha.reset(widgetId);
+        });
+      }
     } finally {
       setLoading(false);
     }
