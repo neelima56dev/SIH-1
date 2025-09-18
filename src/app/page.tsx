@@ -119,10 +119,11 @@ export default function LoginPage() {
   };
 
   const emblemVariants = {
-    hidden: { opacity: 0, scale: 0.5 },
+    hidden: { opacity: 0, scale: 0.5, x: 200 },
     visible: {
       opacity: 1,
       scale: 1,
+      x: 0,
       transition: {
         type: 'spring',
         stiffness: 100,
@@ -142,13 +143,23 @@ export default function LoginPage() {
             initial="hidden"
             animate="visible"
           >
-            <Image
-              src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg"
-              alt="Emblem of India"
-              width={50}
-              height={50}
-              className="mb-4"
-            />
+            <div className="relative w-20 h-20 mb-4 flex items-center justify-center">
+                <Image
+                    src="https://upload.wikimedia.org/wikipedia/en/4/41/Flag_of_India.svg"
+                    alt="Indian Flag"
+                    layout="fill"
+                    objectFit="cover"
+                    className="absolute z-0 rounded-full"
+                />
+                <div className="relative z-10 bg-white/80 backdrop-blur-sm rounded-full p-2 shadow-md">
+                    <Image
+                      src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg"
+                      alt="Emblem of India"
+                      width={50}
+                      height={50}
+                    />
+                </div>
+            </div>
           </motion.div>
           <CardTitle className="text-2xl font-bold tracking-tight text-primary">
             KrishiMitra
