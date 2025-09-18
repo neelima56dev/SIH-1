@@ -21,33 +21,33 @@
     },
     {
       "id": "scheme-pm-kisan",
-      "description": "PM Modi at a PM-KISAN event.",
-      "imageUrl": "https://storage.googleapis.com/aifirebase-761ce.appspot.com/user_images/1d13f9f95f4640169d1b09b0b14de2f07d2f954cfd3148a0a75d5e5e04300305.png",
-      "imageHint": "government event"
+      "description": "A smiling farmer in a field, representing the income support provided by the scheme.",
+      "imageUrl": "https://images.unsplash.com/photo-1557945326-e3a1e53c4b8b?q=80&w=800&auto=format&fit=crop",
+      "imageHint": "happy farmer"
     },
     {
       "id": "scheme-soil-health-card",
-      "description": "A person holding soil in their hands, symbolizing soil testing.",
-      "imageUrl": "https://images.unsplash.com/photo-1550907433-5c8e2a3c26d4?q=80&w=800&auto=format&fit=crop",
-      "imageHint": "soil health"
+      "description": "A soil health card being held up in a field, clearly showing the purpose of the scheme.",
+      "imageUrl": "https://images.unsplash.com/photo-1615873295714-314115124a9e?q=80&w=800&auto=format&fit=crop",
+      "imageHint": "soil testing"
     },
     {
       "id": "scheme-pm-fasal-bima",
-      "description": "Lush green crops under a clear sky, representing crop insurance and security.",
-      "imageUrl": "https://images.unsplash.com/photo-1560493676-04071c5f467b?q=80&w=800&auto=format&fit=crop",
-      "imageHint": "crop insurance"
+      "description": "A farmer looking over a healthy crop field under a clear sky, symbolizing security and insurance.",
+      "imageUrl": "https://images.unsplash.com/photo-1590001092143-690259b9a4b3?q=80&w=800&auto=format&fit=crop",
+      "imageHint": "crop protection"
     },
     {
       "id": "scheme-rkv",
-      "description": "A diverse range of agricultural activities, showing holistic development.",
-      "imageUrl": "https://images.unsplash.com/photo-1492496913980-501348b61469?q=80&w=800&auto=format&fit=crop",
-      "imageHint": "agriculture development"
+      "description": "A collage of various agricultural activities like horticulture, fishery, and animal husbandry, depicting holistic development.",
+      "imageUrl": "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?q=80&w=800&auto=format&fit=crop",
+      "imageHint": "diverse agriculture"
     },
     {
       "id": "scheme-nmsa",
-      "description": "An image showing efficient water usage in a farm, like drip irrigation.",
-      "imageUrl": "https://images.unsplash.com/photo-1621939522434-3c11484b8a2a?q=80&w=800&auto=format&fit=crop",
-      "imageHint": "sustainable agriculture"
+      "description": "A close-up of a drip irrigation system watering plants efficiently, representing sustainable agriculture.",
+      "imageUrl": "https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?q=80&w=800&auto=format&fit=crop",
+      "imageHint": "water conservation"
     }
   ]
 }
