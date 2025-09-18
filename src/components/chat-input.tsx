@@ -1,3 +1,4 @@
+
 'use client';
 
 import { ImageUp, Mic, Send, LoaderCircle, Square } from 'lucide-react';
@@ -6,6 +7,7 @@ import { Textarea } from './ui/textarea';
 import { forwardRef, type ComponentProps, useState, useRef } from 'react';
 import { useFormStatus } from 'react-dom';
 import { useToast } from '@/hooks/use-toast';
+import { useLanguage } from '@/hooks/use-language';
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -24,6 +26,7 @@ function SubmitButton() {
 const ChatInput = forwardRef<HTMLFormElement, ComponentProps<'form'>>(
   (props, ref) => {
     const { toast } = useToast();
+    const { language, t } = useLanguage();
     const [isRecording, setIsRecording] = useState(false);
     const recognitionRef = useRef<any>(null);
 
@@ -34,7 +37,7 @@ const ChatInput = forwardRef<HTMLFormElement, ComponentProps<'form'>>(
       if (!SpeechRecognition) {
         toast({
           title: 'Unsupported Feature',
-          description: 'Your browser does not support voice recognition.',
+          description: t('chat.unsupportedVoice'),
           variant: 'destructive',
         });
         return;
@@ -49,7 +52,7 @@ const ChatInput = forwardRef<HTMLFormElement, ComponentProps<'form'>>(
       recognitionRef.current = recognition;
       recognition.continuous = false;
       recognition.interimResults = false;
-      recognition.lang = 'en-US';
+      recognition.lang = language;
 
       recognition.onstart = () => {
         setIsRecording(true);
@@ -63,7 +66,7 @@ const ChatInput = forwardRef<HTMLFormElement, ComponentProps<'form'>>(
         console.error('Speech recognition error:', event.error);
         toast({
           title: 'Voice Error',
-          description: 'Something went wrong with voice recognition. Please try again.',
+          description: t('chat.voiceError'),
           variant: 'destructive',
         });
         setIsRecording(false);
@@ -88,7 +91,7 @@ const ChatInput = forwardRef<HTMLFormElement, ComponentProps<'form'>>(
       <form {...props} ref={ref} className="relative">
         <Textarea
           name="query"
-          placeholder="Ask about your crops, pests, or soil..."
+          placeholder={t('ask.chatPlaceholder')}
           className="pr-40 py-3 min-h-[52px] resize-none"
           rows={1}
           onKeyDown={(e) => {
@@ -110,7 +113,7 @@ const ChatInput = forwardRef<HTMLFormElement, ComponentProps<'form'>>(
             type="button"
             variant="ghost"
             size="icon"
-            aria-label="Attach image"
+            aria-label={t('chat.attachImageLabel')}
           >
             <ImageUp />
           </Button>
@@ -118,7 +121,7 @@ const ChatInput = forwardRef<HTMLFormElement, ComponentProps<'form'>>(
             type="button"
             variant={isRecording ? 'destructive' : 'ghost'}
             size="icon"
-            aria-label={isRecording ? 'Stop recording' : 'Use voice'}
+            aria-label={isRecording ? t('chat.stopRecordingLabel') : t('chat.useVoiceLabel')}
             onClick={handleVoiceInput}
           >
             {isRecording ? <Square /> : <Mic />}

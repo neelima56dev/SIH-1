@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Header } from '@/components/header';
@@ -20,101 +21,104 @@ import {
 } from '@/components/ui/card';
 import { BellRing, Zap, MessageSquare, History, Bell, User, Phone, BookOpenCheck } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-
-const notifications = [
-  {
-    id: 1,
-    title: 'Pest Outbreak Warning',
-    description: 'Aphids detected in your region. Check your crops.',
-    date: '2024-07-30',
-    read: false,
-  },
-  {
-    id: 2,
-    title: 'Weather Alert',
-    description: 'Heavy rainfall expected tomorrow. Prepare your fields.',
-    date: '2024-07-30',
-    read: false,
-  },
-  {
-    id: 3,
-    title: 'New Advice Available',
-    description: 'An expert has responded to your escalated query about soil health.',
-    date: '2024-07-29',
-    read: true,
-  },
-  {
-    id: 4,
-    title: 'Market Prices Updated',
-    description: 'Local market prices for rice have increased by 5%.',
-    date: '2024-07-28',
-    read: true,
-  },
-];
+import { useLanguage } from '@/hooks/use-language';
 
 export default function NotificationsPage() {
   const router = useRouter();
+  const { t } = useLanguage();
+
+  const notifications = [
+    {
+      id: 1,
+      title: t('notifications.pestWarning'),
+      description: t('notifications.pestDescription'),
+      date: '2024-07-30',
+      read: false,
+    },
+    {
+      id: 2,
+      title: t('notifications.weatherAlert'),
+      description: t('notifications.weatherDescription'),
+      date: '2024-07-30',
+      read: false,
+    },
+    {
+      id: 3,
+      title: t('notifications.newAdvice'),
+      description: t('notifications.newAdviceDescription'),
+      date: '2024-07-29',
+      read: true,
+    },
+    {
+      id: 4,
+      title: t('notifications.marketPrices'),
+      description: t('notifications.marketPricesDescription'),
+      date: '2024-07-28',
+      read: true,
+    },
+  ];
+  
   return (
     <SidebarProvider>
        <Sidebar>
         <SidebarHeader>
-          <h2 className="text-lg font-semibold font-headline">Navigation</h2>
+          <h2 className="text-lg font-semibold font-headline">{t('navigation.title')}</h2>
         </SidebarHeader>
         <SidebarContent>
           <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton
                 onClick={() => router.push('/ask')}
-                tooltip="Ask a new question"
+                tooltip={t('navigation.askQueryTooltip')}
               >
                 <MessageSquare />
-                <span>Ask Query</span>
+                <span>{t('navigation.askQuery')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton
                 onClick={() => router.push('/history')}
-                tooltip="View past queries"
+                tooltip={t('navigation.queryHistoryTooltip')}
               >
                 <History />
-                <span>Query History</span>
+                <span>{t('navigation.queryHistory')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton
                 onClick={() => router.push('/notifications')}
-                tooltip="See your notifications"
+                tooltip={t('navigation.notificationsTooltip')}
                 isActive
               >
                 <Bell />
-                <span>Notifications</span>
+                <span>{t('navigation.notifications')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton
                 onClick={() => router.push('/schemes')}
-                tooltip="Government Schemes"
+                tooltip={t('navigation.schemesTooltip')}
               >
                 <BookOpenCheck />
-                <span>Schemes</span>
+                <span>{t('navigation.schemes')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
              <SidebarMenuItem>
               <SidebarMenuButton
                 onClick={() => router.push('/profile')}
-                tooltip="View your profile"
+                tooltip={t('navigation.profileTooltip')}
               >
                 <User />
-                <span>Profile</span>
+                <span>{t('navigation.profile')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
                 <SidebarMenuButton
                     onClick={() => router.push('/contact')}
-                    tooltip="Contact Information"
+                    tooltip={t('navigation.contactTooltip')}
                 >
                     <Phone />
-                    <span>Contact</span>
+                    <span>{t('navigation.contact')}</span>
                 </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
@@ -125,7 +129,7 @@ export default function NotificationsPage() {
           <Header />
           <main className="flex-1 p-4 md:p-6 overflow-y-auto">
             <div className="max-w-4xl mx-auto">
-              <h2 className="text-2xl font-bold mb-4">Notifications</h2>
+              <h2 className="text-2xl font-bold mb-4">{t('notifications.title')}</h2>
               <div className="space-y-4">
                 {notifications.map((item) => (
                   <Card key={item.id} className={item.read ? 'bg-card/60' : ''}>

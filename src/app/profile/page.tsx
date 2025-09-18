@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -24,9 +25,11 @@ import { User, MapPin, Wheat, Pencil, Save, X, MessageSquare, History, Bell, Pho
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useLanguage } from '@/hooks/use-language';
 
 export default function ProfilePage() {
   const router = useRouter();
+  const { t } = useLanguage();
   const [isEditing, setIsEditing] = useState(false);
   const [profile, setProfile] = useState({
     name: 'Farmer John',
@@ -58,63 +61,63 @@ export default function ProfilePage() {
     <SidebarProvider>
       <Sidebar>
         <SidebarHeader>
-          <h2 className="text-lg font-semibold font-headline">Navigation</h2>
+          <h2 className="text-lg font-semibold font-headline">{t('navigation.title')}</h2>
         </SidebarHeader>
         <SidebarContent>
           <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton
                 onClick={() => router.push('/ask')}
-                tooltip="Ask a new question"
+                tooltip={t('navigation.askQueryTooltip')}
               >
                 <MessageSquare />
-                <span>Ask Query</span>
+                <span>{t('navigation.askQuery')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton
                 onClick={() => router.push('/history')}
-                tooltip="View past queries"
+                tooltip={t('navigation.queryHistoryTooltip')}
               >
                 <History />
-                <span>Query History</span>
+                <span>{t('navigation.queryHistory')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton
                 onClick={() => router.push('/notifications')}
-                tooltip="See your notifications"
+                tooltip={t('navigation.notificationsTooltip')}
               >
                 <Bell />
-                <span>Notifications</span>
+                <span>{t('navigation.notifications')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton
                 onClick={() => router.push('/schemes')}
-                tooltip="Government Schemes"
+                tooltip={t('navigation.schemesTooltip')}
               >
                 <BookOpenCheck />
-                <span>Schemes</span>
+                <span>{t('navigation.schemes')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
              <SidebarMenuItem>
               <SidebarMenuButton
                 onClick={() => router.push('/profile')}
-                tooltip="View your profile"
+                tooltip={t('navigation.profileTooltip')}
                 isActive
               >
                 <User />
-                <span>Profile</span>
+                <span>{t('navigation.profile')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
                 <SidebarMenuButton
                     onClick={() => router.push('/contact')}
-                    tooltip="Contact Information"
+                    tooltip={t('navigation.contactTooltip')}
                 >
                     <Phone />
-                    <span>Contact</span>
+                    <span>{t('navigation.contact')}</span>
                 </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
@@ -129,10 +132,10 @@ export default function ProfilePage() {
           >
             <div className="max-w-4xl mx-auto">
               <div className="flex justify-between items-center mb-4">
-                <h2 className="text-2xl font-bold text-primary">My Profile</h2>
+                <h2 className="text-2xl font-bold text-primary">{t('profile.title')}</h2>
                 {!isEditing && (
                   <Button variant="outline" onClick={handleEdit}>
-                    <Pencil className="mr-2 h-4 w-4" /> Edit Profile
+                    <Pencil className="mr-2 h-4 w-4" /> {t('profile.editButton')}
                   </Button>
                 )}
               </div>
@@ -144,7 +147,7 @@ export default function ProfilePage() {
                     </div>
                     {isEditing ? (
                        <div className="w-full">
-                         <Label htmlFor="name" className="text-sm font-medium">Name</Label>
+                         <Label htmlFor="name" className="text-sm font-medium">{t('profile.nameLabel')}</Label>
                          <Input
                            id="name"
                            value={tempProfile.name}
@@ -161,7 +164,7 @@ export default function ProfilePage() {
                   <div>
                     <h3 className="font-semibold flex items-center gap-2 mb-2">
                       <MapPin className="w-5 h-5 text-muted-foreground" />
-                      Location
+                      {t('profile.locationLabel')}
                     </h3>
                     {isEditing ? (
                       <Input
@@ -179,7 +182,7 @@ export default function ProfilePage() {
                   <div>
                     <h3 className="font-semibold flex items-center gap-2 mb-2">
                       <Wheat className="w-5 h-5 text-muted-foreground" />
-                      Crops
+                      {t('profile.cropsLabel')}
                     </h3>
                     {isEditing ? (
                       <Input
@@ -198,10 +201,10 @@ export default function ProfilePage() {
                 {isEditing && (
                   <CardFooter className="justify-end gap-2">
                     <Button variant="outline" onClick={handleCancel}>
-                       <X className="mr-2 h-4 w-4" /> Cancel
+                       <X className="mr-2 h-4 w-4" /> {t('profile.cancelButton')}
                     </Button>
                     <Button onClick={handleSave}>
-                      <Save className="mr-2 h-4 w-4" /> Save Changes
+                      <Save className="mr-2 h-4 w-4" /> {t('profile.saveButton')}
                     </Button>
                   </CardFooter>
                 )}

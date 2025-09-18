@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -23,9 +24,11 @@ import {
 import { type Conversation } from '@/lib/types';
 import { format } from 'date-fns';
 import { MessageSquare, History, Bell, User, Phone, BookOpenCheck } from 'lucide-react';
+import { useLanguage } from '@/hooks/use-language';
 
 export default function HistoryPage() {
   const router = useRouter();
+  const { t } = useLanguage();
   const [pastQueries, setPastQueries] = useState<Conversation[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -46,63 +49,63 @@ export default function HistoryPage() {
     <SidebarProvider>
       <Sidebar>
         <SidebarHeader>
-          <h2 className="text-lg font-semibold font-headline">Navigation</h2>
+          <h2 className="text-lg font-semibold font-headline">{t('navigation.title')}</h2>
         </SidebarHeader>
         <SidebarContent>
           <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton
                 onClick={() => router.push('/ask')}
-                tooltip="Ask a new question"
+                tooltip={t('navigation.askQueryTooltip')}
               >
                 <MessageSquare />
-                <span>Ask Query</span>
+                <span>{t('navigation.askQuery')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton
                 onClick={() => router.push('/history')}
-                tooltip="View past queries"
+                tooltip={t('navigation.queryHistoryTooltip')}
                 isActive
               >
                 <History />
-                <span>Query History</span>
+                <span>{t('navigation.queryHistory')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton
                 onClick={() => router.push('/notifications')}
-                tooltip="See your notifications"
+                tooltip={t('navigation.notificationsTooltip')}
               >
                 <Bell />
-                <span>Notifications</span>
+                <span>{t('navigation.notifications')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton
                 onClick={() => router.push('/schemes')}
-                tooltip="Government Schemes"
+                tooltip={t('navigation.schemesTooltip')}
               >
                 <BookOpenCheck />
-                <span>Schemes</span>
+                <span>{t('navigation.schemes')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
              <SidebarMenuItem>
               <SidebarMenuButton
                 onClick={() => router.push('/profile')}
-                tooltip="View your profile"
+                tooltip={t('navigation.profileTooltip')}
               >
                 <User />
-                <span>Profile</span>
+                <span>{t('navigation.profile')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
                 <SidebarMenuButton
                     onClick={() => router.push('/contact')}
-                    tooltip="Contact Information"
+                    tooltip={t('navigation.contactTooltip')}
                 >
                     <Phone />
-                    <span>Contact</span>
+                    <span>{t('navigation.contact')}</span>
                 </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
@@ -113,17 +116,17 @@ export default function HistoryPage() {
           <Header />
           <main className="flex-1 p-4 md:p-6 overflow-y-auto">
             <div className="max-w-4xl mx-auto">
-              <h2 className="text-2xl font-bold mb-4">Query History</h2>
+              <h2 className="text-2xl font-bold mb-4">{t('history.title')}</h2>
               <div className="space-y-4">
                 {isLoading ? (
-                  <p>Loading history...</p>
+                  <p>{t('history.loading')}</p>
                 ) : pastQueries.length === 0 ? (
                   <Card>
                     <CardHeader>
-                      <CardTitle>No History Found</CardTitle>
+                      <CardTitle>{t('history.noHistoryTitle')}</CardTitle>
                     </CardHeader>
                     <CardContent>
-                      <p>You haven't asked any questions yet. Go to the "Ask Query" page to start.</p>
+                      <p>{t('history.noHistoryDescription')}</p>
                     </CardContent>
                   </Card>
                 ) : (

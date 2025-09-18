@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { Header } from '@/components/header';
@@ -25,6 +26,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useRouter } from 'next/navigation';
 import { MessageSquare, History, Bell, User, Phone, BookOpenCheck, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useLanguage } from '@/hooks/use-language';
 
 
 const schemes = [
@@ -67,67 +69,68 @@ const schemes = [
 
 export default function SchemesPage() {
     const router = useRouter();
+    const { t } = useLanguage();
   return (
     <SidebarProvider>
       <Sidebar>
         <SidebarHeader>
-          <h2 className="text-lg font-semibold font-headline">Navigation</h2>
+          <h2 className="text-lg font-semibold font-headline">{t('navigation.title')}</h2>
         </SidebarHeader>
         <SidebarContent>
           <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton
                 onClick={() => router.push('/ask')}
-                tooltip="Ask a new question"
+                tooltip={t('navigation.askQueryTooltip')}
               >
                 <MessageSquare />
-                <span>Ask Query</span>
+                <span>{t('navigation.askQuery')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton
                 onClick={() => router.push('/history')}
-                tooltip="View past queries"
+                tooltip={t('navigation.queryHistoryTooltip')}
               >
                 <History />
-                <span>Query History</span>
+                <span>{t('navigation.queryHistory')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton
                 onClick={() => router.push('/notifications')}
-                tooltip="See your notifications"
+                tooltip={t('navigation.notificationsTooltip')}
               >
                 <Bell />
-                <span>Notifications</span>
+                <span>{t('navigation.notifications')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton
                 onClick={() => router.push('/schemes')}
-                tooltip="Government Schemes"
+                tooltip={t('navigation.schemesTooltip')}
                 isActive
               >
                 <BookOpenCheck />
-                <span>Schemes</span>
+                <span>{t('navigation.schemes')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
              <SidebarMenuItem>
               <SidebarMenuButton
                 onClick={() => router.push('/profile')}
-                tooltip="View your profile"
+                tooltip={t('navigation.profileTooltip')}
               >
                 <User />
-                <span>Profile</span>
+                <span>{t('navigation.profile')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
                 <SidebarMenuButton
                     onClick={() => router.push('/contact')}
-                    tooltip="Contact Information"
+                    tooltip={t('navigation.contactTooltip')}
                 >
                     <Phone />
-                    <span>Contact</span>
+                    <span>{t('navigation.contact')}</span>
                 </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
@@ -139,7 +142,7 @@ export default function SchemesPage() {
           <main className="flex-1 p-4 md:p-6 overflow-y-auto bg-gray-50">
             <div className="max-w-4xl mx-auto">
               <h2 className="text-3xl font-bold text-primary mb-6">
-                Government Schemes for Agriculture
+                {t('schemes.title')}
               </h2>
               <div className="space-y-6">
                 {schemes.map((scheme) => {
@@ -166,7 +169,7 @@ export default function SchemesPage() {
                                 <CardFooter>
                                     <Button asChild variant="link" className='px-0'>
                                         <a href={scheme.url} target='_blank' rel='noopener noreferrer'>
-                                            Learn More <ArrowRight className='ml-2 h-4 w-4'/>
+                                            {t('schemes.learnMore')} <ArrowRight className='ml-2 h-4 w-4'/>
                                         </a>
                                     </Button>
                                 </CardFooter>

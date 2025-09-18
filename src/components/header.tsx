@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Bell, LifeBuoy, ArrowLeft } from 'lucide-react';
@@ -16,9 +17,12 @@ import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
 import { SidebarTrigger } from './ui/sidebar';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
+import { useLanguage } from '@/hooks/use-language';
+
 
 export function Header() {
   const router = useRouter();
+  const { t } = useLanguage();
 
   return (
     <header className="flex h-16 shrink-0 items-center justify-between border-b bg-card/80 backdrop-blur-sm px-4 md:px-6 sticky top-0 z-20">
@@ -40,21 +44,21 @@ export function Header() {
             height={32}
           />
           <h1 className="text-xl font-bold tracking-tight font-headline text-primary">
-            KrishiMitra
+            {t('appName')}
           </h1>
         </div>
       </div>
       <div className="flex items-center gap-2">
         <Popover>
           <PopoverTrigger asChild>
-            <Button variant="ghost" size="icon" aria-label="Notifications">
+            <Button variant="ghost" size="icon" aria-label={t('navigation.notificationsTooltip')}>
               <Bell className="h-5 w-5" />
             </Button>
           </PopoverTrigger>
           <PopoverContent className="w-80" align="end">
             <div className="grid gap-4">
               <div className="space-y-2">
-                <h4 className="font-medium leading-none">Notifications</h4>
+                <h4 className="font-medium leading-none">{t('notifications.title')}</h4>
                 <p className="text-sm text-muted-foreground">
                   Latest alerts for your farm.
                 </p>
@@ -63,18 +67,18 @@ export function Header() {
                 <div className="flex items-start gap-3">
                   <div className="mt-1.5 h-2 w-2 rounded-full bg-accent" />
                   <div>
-                    <p className="text-sm font-medium">Pest Outbreak Warning</p>
+                    <p className="text-sm font-medium">{t('notifications.pestWarning')}</p>
                     <p className="text-sm text-muted-foreground">
-                      Aphids detected in your region. Check your crops.
+                      {t('notifications.pestDescription')}
                     </p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <div className="mt-1.5 h-2 w-2 rounded-full bg-accent" />
                   <div>
-                    <p className="text-sm font-medium">Weather Alert</p>
+                    <p className="text-sm font-medium">{t('notifications.weatherAlert')}</p>
                     <p className="text-sm text-muted-foreground">
-                      Heavy rainfall expected tomorrow.
+                      {t('notifications.weatherDescription')}
                     </p>
                   </div>
                 </div>
@@ -92,19 +96,17 @@ export function Header() {
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Escalate to an Expert</DialogTitle>
+              <DialogTitle>{t('chat.escalateTitle')}</DialogTitle>
               <DialogDescription>
-                Your query will be sent to a human agricultural expert. They
-                will get back to you within 24 hours. Are you sure you want to
-                proceed?
+                {t('chat.escalateDescription')}
               </DialogDescription>
             </DialogHeader>
             <DialogFooter>
               <DialogClose asChild>
-                <Button variant="outline">Cancel</Button>
+                <Button variant="outline">{t('chat.cancelButton')}</Button>
               </DialogClose>
               <DialogClose asChild>
-                <Button>Confirm</Button>
+                <Button>{t('chat.confirmButton')}</Button>
               </DialogClose>
             </DialogFooter>
           </DialogContent>

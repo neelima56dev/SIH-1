@@ -28,9 +28,10 @@ import { auth } from '@/lib/firebase';
 import { RecaptchaVerifier, signInWithPhoneNumber, ConfirmationResult } from 'firebase/auth';
 import { useToast } from '@/hooks/use-toast';
 import { Separator } from '@/components/ui/separator';
+import { useLanguage } from '@/hooks/use-language';
 
 export default function LoginPage() {
-  const [language, setLanguage] = useState('en');
+  const { language, setLanguage, t } = useLanguage();
   const [phoneNumber, setPhoneNumber] = useState('');
   const [otp, setOtp] = useState('');
   const [confirmationResult, setConfirmationResult] = useState<ConfirmationResult | null>(null);
@@ -52,18 +53,13 @@ export default function LoginPage() {
 
   const handleLanguageChange = (lang: string) => {
     setLanguage(lang);
-    try {
-      localStorage.setItem('krishi-lang', lang);
-    } catch (error) {
-      console.error('Could not save language preference:', error);
-    }
   };
 
   const handleSendOtp = async () => {
     if (!phoneNumber || phoneNumber.length < 10) {
       toast({
-        title: 'Invalid Phone Number',
-        description: 'Please enter a valid phone number.',
+        title: t('login.invalidPhoneTitle'),
+        description: t('login.invalidPhoneDescription'),
         variant: 'destructive'
       });
       return;
@@ -76,14 +72,14 @@ export default function LoginPage() {
       const confirmation = await signInWithPhoneNumber(auth, formattedPhoneNumber, appVerifier);
       setConfirmationResult(confirmation);
       toast({
-        title: 'OTP Sent',
-        description: 'An OTP has been sent to your phone number.',
+        title: t('login.otpSentTitle'),
+        description: t('login.otpSentDescription'),
       });
     } catch (error) {
       console.error("Error sending OTP: ", error);
       toast({
-        title: 'Failed to Send OTP',
-        description: 'Please check the phone number or try again later. You may need to configure test phone numbers in Firebase.',
+        title: t('login.otpFailedTitle'),
+        description: t('login.otpFailedDescription'),
         variant: 'destructive',
       });
     } finally {
@@ -94,16 +90,16 @@ export default function LoginPage() {
   const handleVerifyOtp = async () => {
     if (!otp || otp.length < 6) {
        toast({
-        title: 'Invalid OTP',
-        description: 'Please enter a valid 6-digit OTP.',
+        title: t('login.invalidOtpTitle'),
+        description: t('login.invalidOtpDescription'),
         variant: 'destructive'
       });
       return;
     }
     if (!confirmationResult) {
         toast({
-            title: 'Verification Failed',
-            description: 'Please request an OTP first.',
+            title: t('login.verificationFailedTitle'),
+            description: t('login.verificationFailedDescription'),
             variant: 'destructive',
         });
         return;
@@ -113,15 +109,15 @@ export default function LoginPage() {
     try {
       await confirmationResult.confirm(otp);
       toast({
-        title: 'Login Successful!',
-        description: 'Welcome to KrishiMitra.',
+        title: t('login.loginSuccessTitle'),
+        description: t('login.loginSuccessDescription'),
       });
       router.push('/dashboard');
     } catch (error) {
       console.error("Error verifying OTP: ", error);
       toast({
-        title: 'Invalid OTP',
-        description: 'The OTP you entered is incorrect. Please try again.',
+        title: t('login.invalidOtpTitle'),
+        description: t('login.invalidOtpIncorrectDescription'),
         variant: 'destructive',
       });
     } finally {
@@ -131,8 +127,8 @@ export default function LoginPage() {
   
   const handleGuestLogin = () => {
     toast({
-      title: 'Welcome, Guest!',
-      description: 'You are now exploring the app as a guest.',
+      title: t('login.guestLoginTitle'),
+      description: t('login.guestLoginDescription'),
     });
     router.push('/dashboard');
   }
@@ -163,16 +159,16 @@ export default function LoginPage() {
             </div>
           </motion.div>
           <CardTitle className="text-2xl font-bold tracking-tight text-primary">
-            KrishiMitra
+            {t('login.title')}
           </CardTitle>
           <CardDescription>
-            Your AI Farming Assistant. Please log in to continue.
+            {t('login.description')}
           </CardDescription>
         </CardHeader>
         <form onSubmit={(e) => e.preventDefault()}>
           <CardContent className="space-y-4 px-6">
             <div className="space-y-2">
-              <Label htmlFor="language">Language</Label>
+              <Label htmlFor="language">{t('login.languageLabel')}</Label>
               <Select value={language} onValueChange={handleLanguageChange}>
                 <SelectTrigger id="language">
                   <SelectValue placeholder="Select language" />
@@ -185,14 +181,14 @@ export default function LoginPage() {
               </Select>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="phone">Phone Number</Label>
+              <Label htmlFor="phone">{t('login.phoneLabel')}</Label>
               <div className="flex gap-2">
                 <div className="relative flex-grow">
                     <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     <Input
                       id="phone"
                       type="tel"
-                      placeholder="Enter phone number"
+                      placeholder={t('login.phonePlaceholder')}
                       required
                       className="pl-10"
                       value={phoneNumber}
@@ -201,28 +197,28 @@ export default function LoginPage() {
                     />
                 </div>
                  <Button onClick={handleSendOtp} disabled={loading || !!confirmationResult}>
-                    {loading ? <LoaderCircle className="animate-spin" /> : 'Send OTP'}
+                    {loading ? <LoaderCircle className="animate-spin" /> : t('login.sendOtpButton')}
                 </Button>
               </div>
             </div>
              {confirmationResult && (
               <div className="space-y-2">
                 <Label htmlFor="otp">OTP</Label>
-                <Input id="otp" type="text" placeholder="Enter OTP" required value={otp} onChange={(e) => setOtp(e.target.value)} disabled={loading} />
+                <Input id="otp" type="text" placeholder={t('login.otpPlaceholder')} required value={otp} onChange={(e) => setOtp(e.target.value)} disabled={loading} />
               </div>
             )}
           </CardContent>
           <CardFooter className="flex-col gap-4 px-6 pb-6">
             <Button onClick={handleVerifyOtp} className="w-full" disabled={loading || !confirmationResult}>
-               {loading ? <LoaderCircle className="animate-spin" /> : 'Login with OTP'}
+               {loading ? <LoaderCircle className="animate-spin" /> : t('login.loginWithOtpButton')}
             </Button>
             <div className="relative w-full flex items-center">
               <Separator className="flex-grow" />
-              <span className="mx-2 text-xs text-muted-foreground">OR</span>
+              <span className="mx-2 text-xs text-muted-foreground">{t('login.orSeparator')}</span>
               <Separator className="flex-grow" />
             </div>
             <Button onClick={handleGuestLogin} variant="outline" className="w-full">
-              Continue as Guest
+              {t('login.continueAsGuestButton')}
             </Button>
           </CardFooter>
         </form>

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Bot, ThumbsDown, ThumbsUp, User, Volume2 } from 'lucide-react';
@@ -8,6 +9,7 @@ import { Card, CardContent } from './ui/card';
 import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { useLanguage } from '@/hooks/use-language';
 
 export type Message = {
   id: string;
@@ -18,24 +20,29 @@ export type Message = {
 
 export function ChatMessage({ message }: { message: Message }) {
   const { toast } = useToast();
+  const { language, t } = useLanguage();
 
   const handleFeedback = (feedback: 'positive' | 'negative') => {
     toast({
-      title: 'Feedback Submitted',
-      description: `Thank you for your ${feedback} feedback!`,
+      title: t('chat.feedbackSubmitted'),
+      description: t('chat.feedbackThanks').replace('{feedback}', feedback),
     });
   };
 
   const handleTextToSpeech = () => {
     if ('speechSynthesis' in window && message.content) {
       const utterance = new SpeechSynthesisUtterance(message.content);
-      // To-do: select a voice based on language
+      const voices = window.speechSynthesis.getVoices();
+      const selectedVoice = voices.find(voice => voice.lang === language);
+      if (selectedVoice) {
+        utterance.voice = selectedVoice;
+      }
       window.speechSynthesis.cancel(); // Cancel any previous speech
       window.speechSynthesis.speak(utterance);
     } else {
       toast({
         title: 'Unsupported Feature',
-        description: 'Your browser does not support text-to-speech.',
+        description: t('chat.unsupportedTTS'),
         variant: 'destructive',
       });
     }

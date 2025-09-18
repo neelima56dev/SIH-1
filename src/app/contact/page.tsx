@@ -17,70 +17,72 @@ import { Phone, Mail, MapPin, BookOpenCheck } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarHeader, SidebarContent, SidebarSeparator } from '@/components/ui/sidebar';
 import { MessageSquare, History, Bell, User } from 'lucide-react';
+import { useLanguage } from '@/hooks/use-language';
 
 export default function ContactPage() {
     const router = useRouter();
+    const { t } = useLanguage();
   return (
     <SidebarProvider>
       <Sidebar>
         <SidebarHeader>
-          <h2 className="text-lg font-semibold font-headline">Navigation</h2>
+          <h2 className="text-lg font-semibold font-headline">{t('navigation.title')}</h2>
         </SidebarHeader>
         <SidebarContent>
           <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton
                 onClick={() => router.push('/ask')}
-                tooltip="Ask a new question"
+                tooltip={t('navigation.askQueryTooltip')}
               >
                 <MessageSquare />
-                <span>Ask Query</span>
+                <span>{t('navigation.askQuery')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton
                 onClick={() => router.push('/history')}
-                tooltip="View past queries"
+                tooltip={t('navigation.queryHistoryTooltip')}
               >
                 <History />
-                <span>Query History</span>
+                <span>{t('navigation.queryHistory')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton
                 onClick={() => router.push('/notifications')}
-                tooltip="See your notifications"
+                tooltip={t('navigation.notificationsTooltip')}
               >
                 <Bell />
-                <span>Notifications</span>
+                <span>{t('navigation.notifications')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton
                 onClick={() => router.push('/schemes')}
-                tooltip="Government Schemes"
+                tooltip={t('navigation.schemesTooltip')}
               >
                 <BookOpenCheck />
-                <span>Schemes</span>
+                <span>{t('navigation.schemes')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
              <SidebarMenuItem>
               <SidebarMenuButton
                 onClick={() => router.push('/profile')}
-                tooltip="View your profile"
+                tooltip={t('navigation.profileTooltip')}
               >
                 <User />
-                <span>Profile</span>
+                <span>{t('navigation.profile')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
                 <SidebarMenuButton
                     onClick={() => router.push('/contact')}
-                    tooltip="Contact Information"
+                    tooltip={t('navigation.contactTooltip')}
                     isActive
                 >
                     <Phone />
-                    <span>Contact</span>
+                    <span>{t('navigation.contact')}</span>
                 </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
@@ -95,11 +97,11 @@ export default function ContactPage() {
           >
             <div className="max-w-4xl mx-auto">
               <h2 className="text-3xl font-bold text-primary mb-6">
-                Contact Us
+                {t('contact.title')}
               </h2>
               <Card className="shadow-lg rounded-xl">
                 <CardHeader>
-                  <CardTitle>Agriculture Office Contact Details</CardTitle>
+                  <CardTitle>{t('contact.officeTitle')}</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-6">
                   <div className="flex items-start gap-4">
@@ -107,11 +109,9 @@ export default function ContactPage() {
                         <MapPin className="w-6 h-6 text-primary" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-lg">Address</h3>
-                      <p className="text-muted-foreground mt-1">
-                        Krishi Bhavan, Near Civil Station,
-                        <br />
-                        Anytown, Kerala - 682030
+                      <h3 className="font-semibold text-lg">{t('contact.address')}</h3>
+                      <p className="text-muted-foreground mt-1 whitespace-pre-wrap">
+                        {t('contact.addressDetails')}
                       </p>
                     </div>
                   </div>
@@ -120,9 +120,9 @@ export default function ContactPage() {
                         <Phone className="w-6 h-6 text-primary" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-lg">Phone</h3>
+                      <h3 className="font-semibold text-lg">{t('contact.phone')}</h3>
                       <p className="text-muted-foreground mt-1">
-                        +91-484-242-2242
+                        {t('contact.phoneDetails')}
                       </p>
                     </div>
                   </div>
@@ -131,9 +131,9 @@ export default function ContactPage() {
                         <Mail className="w-6 h-6 text-primary" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-lg">Email</h3>
+                      <h3 className="font-semibold text-lg">{t('contact.email')}</h3>
                       <p className="text-muted-foreground mt-1">
-                        contact@krishibhavan.gov.in
+                        {t('contact.emailDetails')}
                       </p>
                     </div>
                   </div>

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useRouter } from 'next/navigation';
@@ -31,6 +32,7 @@ import {
   SidebarProvider,
 } from '@/components/ui/sidebar';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { useLanguage } from '@/hooks/use-language';
 
 const DashboardCard = ({
   title,
@@ -63,67 +65,68 @@ const DashboardCard = ({
 
 export default function DashboardPage() {
   const router = useRouter();
+  const { t } = useLanguage();
 
   return (
     <SidebarProvider>
       <Sidebar>
         <SidebarHeader>
-          <h2 className="text-lg font-semibold font-headline">Navigation</h2>
+          <h2 className="text-lg font-semibold font-headline">{t('navigation.title')}</h2>
         </SidebarHeader>
         <SidebarContent>
           <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton
                 onClick={() => router.push('/ask')}
-                tooltip="Ask a new question"
+                tooltip={t('navigation.askQueryTooltip')}
               >
                 <MessageSquare />
-                <span>Ask Query</span>
+                <span>{t('navigation.askQuery')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton
                 onClick={() => router.push('/history')}
-                tooltip="View past queries"
+                tooltip={t('navigation.queryHistoryTooltip')}
               >
                 <History />
-                <span>Query History</span>
+                <span>{t('navigation.queryHistory')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton
                 onClick={() => router.push('/notifications')}
-                tooltip="See your notifications"
+                tooltip={t('navigation.notificationsTooltip')}
               >
                 <Bell />
-                <span>Notifications</span>
+                <span>{t('navigation.notifications')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
              <SidebarMenuItem>
               <SidebarMenuButton
                 onClick={() => router.push('/schemes')}
-                tooltip="Government Schemes"
+                tooltip={t('navigation.schemesTooltip')}
               >
                 <BookOpenCheck />
-                <span>Schemes</span>
+                <span>{t('navigation.schemes')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
              <SidebarMenuItem>
               <SidebarMenuButton
                 onClick={() => router.push('/profile')}
-                tooltip="View your profile"
+                tooltip={t('navigation.profileTooltip')}
               >
                 <User />
-                <span>Profile</span>
+                <span>{t('navigation.profile')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
                 <SidebarMenuButton
                     onClick={() => router.push('/contact')}
-                    tooltip="Contact Information"
+                    tooltip={t('navigation.contactTooltip')}
                 >
                     <Phone />
-                    <span>Contact</span>
+                    <span>{t('navigation.contact')}</span>
                 </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
@@ -136,46 +139,46 @@ export default function DashboardPage() {
             <div className="max-w-6xl mx-auto">
                <div className="text-center mb-12">
                  <h2 className="text-4xl font-bold text-primary-foreground mb-2">
-                    Welcome to KrishiMitra!
+                    {t('dashboard.welcome')}
                   </h2>
                   <p className="text-lg text-muted-foreground">
-                    Your smart farming assistant. How can we help you today?
+                    {t('dashboard.welcomeSubtitle')}
                   </p>
                </div>
               <div className="grid grid-cols-2 lg:grid-cols-6 gap-6">
                 <DashboardCard
-                  title="Ask a Query"
-                  description="Get instant AI-powered advice."
+                  title={t('dashboard.askQueryTitle')}
+                  description={t('dashboard.askQueryDescription')}
                   icon={<MessageSquare className="h-10 w-10" />}
                   onClick={() => router.push('/ask')}
                 />
                 <DashboardCard
-                  title="Query History"
-                  description="Review your past conversations."
+                  title={t('dashboard.queryHistoryTitle')}
+                  description={t('dashboard.queryHistoryDescription')}
                   icon={<History className="h-10 w-10" />}
                   onClick={() => router.push('/history')}
                 />
                 <DashboardCard
-                  title="Notifications"
-                  description="Check alerts and updates."
+                  title={t('dashboard.notificationsTitle')}
+                  description={t('dashboard.notificationsDescription')}
                   icon={<Bell className="h-10 w-10" />}
                   onClick={() => router.push('/notifications')}
                 />
                  <DashboardCard
-                  title="Schemes"
-                  description="View government schemes."
+                  title={t('dashboard.schemesTitle')}
+                  description={t('dashboard.schemesDescription')}
                   icon={<BookOpenCheck className="h-10 w-10" />}
                   onClick={() => router.push('/schemes')}
                 />
                  <DashboardCard
-                  title="Profile"
-                  description="Manage your details."
+                  title={t('dashboard.profileTitle')}
+                  description={t('dashboard.profileDescription')}
                   icon={<User className="h-10 w-10" />}
                   onClick={() => router.push('/profile')}
                 />
                 <DashboardCard
-                  title="Contact"
-                  description="Find contact details."
+                  title={t('dashboard.contactTitle')}
+                  description={t('dashboard.contactDescription')}
                   icon={<Phone className="h-10 w-10" />}
                   onClick={() => router.push('/contact')}
                 />

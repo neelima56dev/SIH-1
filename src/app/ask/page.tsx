@@ -48,21 +48,14 @@ import {
 } from 'lucide-react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-
-const initialMessages: Message[] = [
-  {
-    id: 'init',
-    role: 'ai',
-    content:
-      'Hello! I am KrishiMitra, your AI assistant for farming. How can I help you today? You can ask me in English or Malayalam.',
-  },
-];
+import { useLanguage } from '@/hooks/use-language';
 
 export default function AskPage() {
   const router = useRouter();
-  const [messages, setMessages] = useState<Message[]>(initialMessages);
-  const [language, setLanguage] = useState('en-IN');
-  const [location, setLocation] = useState('Detecting...');
+  const { language, setLanguage, t } = useLanguage();
+  
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [location, setLocation] = useState(t('ask.detectingLocation'));
   const [optimisticMessages, addOptimisticMessage] = useOptimistic<
     Message[],
     Message
@@ -74,15 +67,17 @@ export default function AskPage() {
   const scrollAreaRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    try {
-      const storedLang = localStorage.getItem('krishi-lang');
-      if (storedLang) {
-        setLanguage(storedLang);
-      }
-    } catch (error) {
-        console.error("Could not retrieve language preference:", error);
-    }
+    setMessages([
+      {
+        id: 'init',
+        role: 'ai',
+        content: t('ask.initialMessage'),
+      },
+    ]);
+  }, [t]);
 
+
+  useEffect(() => {
     navigator.geolocation.getCurrentPosition(
       (position) => {
         const { latitude, longitude } = position.coords;
@@ -91,18 +86,13 @@ export default function AskPage() {
         );
       },
       () => {
-        setLocation('Permission denied');
+        setLocation(t('ask.permissionDenied'));
       }
     );
-  }, []);
+  }, [t]);
 
   const handleLanguageChange = (lang: string) => {
     setLanguage(lang);
-    try {
-      localStorage.setItem('krishi-lang', lang);
-    } catch (error) {
-      console.error('Could not save language preference:', error);
-    }
   };
 
   useEffect(() => {
@@ -157,70 +147,70 @@ export default function AskPage() {
     <SidebarProvider>
       <Sidebar>
         <SidebarHeader>
-          <h2 className="text-lg font-semibold font-headline">Navigation</h2>
+          <h2 className="text-lg font-semibold font-headline">{t('navigation.title')}</h2>
         </SidebarHeader>
         <SidebarContent>
           <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton
                 onClick={() => router.push('/ask')}
-                tooltip="Ask a new question"
+                tooltip={t('navigation.askQueryTooltip')}
                 isActive
               >
                 <MessageSquare />
-                <span>Ask Query</span>
+                <span>{t('navigation.askQuery')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton
                 onClick={() => router.push('/history')}
-                tooltip="View past queries"
+                tooltip={t('navigation.queryHistoryTooltip')}
               >
                 <History />
-                <span>Query History</span>
+                <span>{t('navigation.queryHistory')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton
                 onClick={() => router.push('/notifications')}
-                tooltip="See your notifications"
+                tooltip={t('navigation.notificationsTooltip')}
               >
                 <Bell />
-                <span>Notifications</span>
+                <span>{t('navigation.notifications')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton
                 onClick={() => router.push('/schemes')}
-                tooltip="Government Schemes"
+                tooltip={t('navigation.schemesTooltip')}
               >
                 <BookOpenCheck />
-                <span>Schemes</span>
+                <span>{t('navigation.schemes')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
              <SidebarMenuItem>
               <SidebarMenuButton
                 onClick={() => router.push('/profile')}
-                tooltip="View your profile"
+                tooltip={t('navigation.profileTooltip')}
               >
                 <User />
-                <span>Profile</span>
+                <span>{t('navigation.profile')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
                 <SidebarMenuButton
                     onClick={() => router.push('/contact')}
-                    tooltip="Contact Information"
+                    tooltip={t('navigation.contactTooltip')}
                 >
                     <Phone />
-                    <span>Contact</span>
+                    <span>{t('navigation.contact')}</span>
                 </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
           <SidebarSeparator />
           <div className="p-4 space-y-4">
             <h2 className="text-lg font-semibold font-headline -mx-4 px-4 -mb-2">
-              Farm Context
+              {t('ask.farmContextTitle')}
             </h2>
             <Card className="shadow-md rounded-xl">
               {farmContextImage && (
@@ -234,8 +224,8 @@ export default function AskPage() {
                 />
               )}
               <CardHeader>
-                <CardTitle>Current Conditions</CardTitle>
-                <CardDescription>Mock data for demonstration.</CardDescription>
+                <CardTitle>{t('ask.currentConditionsTitle')}</CardTitle>
+                <CardDescription>{t('ask.mockDataDescription')}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-3 text-sm">
                 <div className="flex items-center gap-2">
@@ -244,24 +234,24 @@ export default function AskPage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <CloudSun className="w-4 h-4 text-muted-foreground" />{' '}
-                  <span>Sunny, 32°C</span>
+                  <span>{t('ask.weather')}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Wheat className="w-4 h-4 text-muted-foreground" />{' '}
-                  <span>Rice, Coconut</span>
+                  <span>{t('ask.crops')}</span>
                 </div>
               </CardContent>
             </Card>
             <Card className="shadow-md rounded-xl">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Languages className="w-4 h-4" /> Language
+                  <Languages className="w-4 h-4" /> {t('ask.languageTitle')}
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <Select value={language} onValueChange={handleLanguageChange}>
                   <SelectTrigger>
-                    <SelectValue placeholder="Select language" />
+                    <SelectValue placeholder={t('ask.selectLanguagePlaceholder')} />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="en-IN">English</SelectItem>
