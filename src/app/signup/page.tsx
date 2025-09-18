@@ -213,11 +213,15 @@ export default function SignupPage() {
             <Button onClick={handleVerifyOtp} className="w-full" disabled={loading || !isOtpSent}>
                {loading ? <LoaderCircle className="animate-spin" /> : 'Create Account'}
             </Button>
+            <p className="text-sm text-center text-muted-foreground">
+                Already have an account?{' '}
+                <Button variant="link" className="p-0 h-auto" onClick={() => router.push('/login')}>
+                    Login
+                </Button>
+            </p>
           </CardFooter>
         </form>
       </Card>
     </div>
   );
 }
-
-    
