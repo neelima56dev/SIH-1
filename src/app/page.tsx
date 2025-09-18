@@ -78,7 +78,7 @@ export default function LandingPage() {
                 <Button onClick={() => router.push('/login')} className="w-full">
                     Login
                 </Button>
-                <Button onClick={() => router.push('/signup')} className="w-full" variant="outline">
+                <Button onClick={() => router.push('/signup')} className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
                     Sign Up
                 </Button>
                  <div className="flex w-full items-center gap-4 my-2">
