@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useOptimistic, useRef } from 'react';
@@ -60,7 +61,7 @@ const initialMessages: Message[] = [
 export default function AskPage() {
   const router = useRouter();
   const [messages, setMessages] = useState<Message[]>(initialMessages);
-  const [language, setLanguage] = useState('en-IN'); // Malayalam: 'ml-IN', Hindi: 'hi-IN'
+  const [language, setLanguage] = useState('en-IN');
   const [location, setLocation] = useState('Detecting...');
   const [optimisticMessages, addOptimisticMessage] = useOptimistic<
     Message[],
@@ -73,6 +74,15 @@ export default function AskPage() {
   const scrollAreaRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    try {
+      const storedLang = localStorage.getItem('krishi-lang');
+      if (storedLang) {
+        setLanguage(storedLang);
+      }
+    } catch (error) {
+        console.error("Could not retrieve language preference:", error);
+    }
+
     navigator.geolocation.getCurrentPosition(
       (position) => {
         const { latitude, longitude } = position.coords;
@@ -85,6 +95,15 @@ export default function AskPage() {
       }
     );
   }, []);
+
+  const handleLanguageChange = (lang: string) => {
+    setLanguage(lang);
+    try {
+      localStorage.setItem('krishi-lang', lang);
+    } catch (error) {
+      console.error('Could not save language preference:', error);
+    }
+  };
 
   useEffect(() => {
     if (scrollAreaRef.current) {
@@ -240,7 +259,7 @@ export default function AskPage() {
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <Select value={language} onValueChange={setLanguage}>
+                <Select value={language} onValueChange={handleLanguageChange}>
                   <SelectTrigger>
                     <SelectValue placeholder="Select language" />
                   </SelectTrigger>

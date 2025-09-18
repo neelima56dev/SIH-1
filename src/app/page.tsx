@@ -50,6 +50,15 @@ export default function LoginPage() {
     }
   }, []);
 
+  const handleLanguageChange = (lang: string) => {
+    setLanguage(lang);
+    try {
+      localStorage.setItem('krishi-lang', lang);
+    } catch (error) {
+      console.error('Could not save language preference:', error);
+    }
+  };
+
   const handleSendOtp = async () => {
     if (!phoneNumber || phoneNumber.length < 10) {
       toast({
@@ -164,14 +173,14 @@ export default function LoginPage() {
           <CardContent className="space-y-4 px-6">
             <div className="space-y-2">
               <Label htmlFor="language">Language</Label>
-              <Select value={language} onValueChange={setLanguage}>
+              <Select value={language} onValueChange={handleLanguageChange}>
                 <SelectTrigger id="language">
                   <SelectValue placeholder="Select language" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="en">English</SelectItem>
-                  <SelectItem value="ml">മലയാളം (Malayalam)</SelectItem>
-                  <SelectItem value="hi">हिन्दी (Hindi)</SelectItem>
+                  <SelectItem value="en-IN">English</SelectItem>
+                  <SelectItem value="ml-IN">മലയാളം (Malayalam)</SelectItem>
+                  <SelectItem value="hi-IN">हिन्दी (Hindi)</SelectItem>
                 </SelectContent>
               </Select>
             </div>
