@@ -140,8 +140,8 @@ export default function LoginPage() {
   }
 
   const emblemVariants = {
-    hidden: { opacity: 0, x: 0 },
-    visible: { opacity: 1, x: 0, transition: { type: 'spring', stiffness: 80, damping: 12 } },
+    hidden: { opacity: 0, scale: 0.8 },
+    visible: { opacity: 1, scale: 1, transition: { type: 'spring', stiffness: 80, damping: 12 } },
   };
 
   return (
@@ -218,10 +218,9 @@ export default function LoginPage() {
             <Button onClick={handleVerifyOtp} className="w-full" disabled={loading || !confirmationResult}>
                {loading ? <LoaderCircle className="animate-spin" /> : t('login.loginWithOtpButton')}
             </Button>
-            <div className="w-full flex items-center">
-              <Separator className="flex-grow" />
-              <span className="px-2 text-xs text-muted-foreground">{t('login.orSeparator')}</span>
-              <Separator className="flex-grow" />
+            <div className="relative w-full flex justify-center my-2">
+              <Separator className="absolute top-1/2 left-0 w-full -z-10" />
+              <span className="px-2 bg-card text-xs text-muted-foreground">{t('login.orSeparator')}</span>
             </div>
             <Button onClick={handleGuestLogin} variant="outline" className="w-full">
               {t('login.continueAsGuestButton')}
