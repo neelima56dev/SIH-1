@@ -144,13 +144,13 @@ export default function SchemesPage() {
               <h2 className="text-3xl font-bold text-primary mb-6">
                 {t('schemes.title')}
               </h2>
-              <div className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {schemes.map((scheme) => {
                     const image = PlaceHolderImages.find(p => p.id === scheme.imageId);
                     return (
                         <Card key={scheme.id} className="shadow-lg rounded-xl overflow-hidden flex flex-col">
                             {image && (
-                                <div className="relative w-full aspect-[2/1]">
+                                <div className="relative w-full h-48">
                                     <Image
                                         src={image.imageUrl}
                                         alt={image.description}
@@ -160,14 +160,10 @@ export default function SchemesPage() {
                                     />
                                 </div>
                             )}
-                            <div className='flex flex-col flex-grow'>
-                                <CardHeader>
-                                    <CardTitle>{scheme.title}</CardTitle>
-                                </CardHeader>
-                                <CardContent className='flex-grow'>
-                                    <CardDescription>{scheme.description}</CardDescription>
-                                </CardContent>
-                                <CardFooter>
+                            <div className='flex flex-col flex-grow p-6'>
+                                <CardTitle>{scheme.title}</CardTitle>
+                                <CardDescription className='mt-2 flex-grow'>{scheme.description}</CardDescription>
+                                <CardFooter className='p-0 mt-4'>
                                     <Button asChild variant="link" className='px-0'>
                                         <a href={scheme.url} target='_blank' rel='noopener noreferrer'>
                                             {t('schemes.learnMore')} <ArrowRight className='ml-2 h-4 w-4'/>
