@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
@@ -15,101 +15,44 @@ import {
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Phone, LoaderCircle } from 'lucide-react';
+import { Mail, KeyRound, LoaderCircle } from 'lucide-react';
 import Image from 'next/image';
 import { auth } from '@/lib/firebase';
-import { RecaptchaVerifier, signInWithPhoneNumber, ConfirmationResult } from 'firebase/auth';
+import { signInWithEmailAndPassword } from 'firebase/auth';
 import { useToast } from '@/hooks/use-toast';
 import { useLanguage } from '@/hooks/use-language';
 
 export default function LoginPage() {
   const { t } = useLanguage();
-  const [phoneNumber, setPhoneNumber] = useState('');
-  const [otp, setOtp] = useState('');
-  const [confirmationResult, setConfirmationResult] = useState<ConfirmationResult | null>(null);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const router = useRouter();
   const { toast } = useToast();
 
-  useEffect(() => {
-    if (typeof window !== 'undefined' && !window.recaptchaVerifier) {
-      window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
-        'size': 'invisible',
-        'callback': (response: any) => {
-          // reCAPTCHA solved, allow signInWithPhoneNumber.
-        }
-      });
-    }
-  }, []);
-
-  const handleSendOtp = async () => {
-    if (!phoneNumber || phoneNumber.length < 10) {
+  const handleLogin = async () => {
+    if (!email || !password) {
       toast({
-        title: t('login.invalidPhoneTitle'),
-        description: t('login.invalidPhoneDescription'),
-        variant: 'destructive'
-      });
-      return;
-    }
-
-    setLoading(true);
-    try {
-      const formattedPhoneNumber = `+91${phoneNumber}`;
-      const appVerifier = window.recaptchaVerifier;
-      const confirmation = await signInWithPhoneNumber(auth, formattedPhoneNumber, appVerifier);
-      setConfirmationResult(confirmation);
-      toast({
-        title: t('login.otpSentTitle'),
-        description: t('login.otpSentDescription'),
-      });
-    } catch (error) {
-      console.error("Error sending OTP: ", error);
-      toast({
-        title: t('login.otpFailedTitle'),
-        description: t('login.otpFailedDescription'),
+        title: 'Invalid Credentials',
+        description: 'Please enter both email and password.',
         variant: 'destructive',
       });
-      if (typeof window !== 'undefined' && window.recaptchaVerifier) {
-        window.recaptchaVerifier.render().then((widgetId: any) => {
-          window.grecaptcha.reset(widgetId);
-        });
-      }
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleVerifyOtp = async () => {
-    if (!otp || otp.length < 6) {
-       toast({
-        title: t('login.invalidOtpTitle'),
-        description: t('login.invalidOtpDescription'),
-        variant: 'destructive'
-      });
       return;
-    }
-    if (!confirmationResult) {
-        toast({
-            title: t('login.verificationFailedTitle'),
-            description: t('login.verificationFailedDescription'),
-            variant: 'destructive',
-        });
-        return;
     }
 
     setLoading(true);
     try {
-      await confirmationResult.confirm(otp);
+      await signInWithEmailAndPassword(auth, email, password);
       toast({
         title: t('login.loginSuccessTitle'),
         description: t('login.loginSuccessDescription'),
       });
       router.push('/dashboard');
     } catch (error) {
-      console.error("Error verifying OTP: ", error);
+      console.error('Error signing in: ', error);
       toast({
-        title: t('login.invalidOtpTitle'),
-        description: t('login.invalidOtpIncorrectDescription'),
+        title: 'Login Failed',
+        description: 'Invalid email or password. Please try again.',
         variant: 'destructive',
       });
     } finally {
@@ -119,12 +62,21 @@ export default function LoginPage() {
 
   const emblemVariants = {
     hidden: { opacity: 0, scale: 0.8 },
-    visible: { opacity: 1, scale: 1, transition: { type: 'spring', stiffness: 80, damping: 12 } },
+    visible: {
+      opacity: 1,
+      scale: 1,
+      transition: { type: 'spring', stiffness: 80, damping: 12 },
+    },
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-background p-4 bg-no-repeat bg-cover bg-center" style={{backgroundImage: "linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?q=80&w=1974&auto=format&fit=crop')"}}>
-       <div id="recaptcha-container"></div>
+    <div
+      className="flex items-center justify-center min-h-screen bg-background p-4 bg-no-repeat bg-cover bg-center"
+      style={{
+        backgroundImage:
+          "linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?q=80&w=1974&auto=format&fit=crop')",
+      }}
+    >
       <Card className="w-full max-w-sm shadow-lg rounded-xl overflow-hidden">
         <CardHeader className="items-center text-center">
           <motion.div
@@ -133,56 +85,74 @@ export default function LoginPage() {
             animate="visible"
           >
             <div className="w-24 h-24 mb-4 flex items-center justify-center relative">
-                 <Image
-                  src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg"
-                  alt="Emblem of India"
-                  width={80}
-                  height={80}
-                  className="drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)] z-10"
-                />
+              <Image
+                src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg"
+                alt="Emblem of India"
+                width={80}
+                height={80}
+                className="drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)] z-10"
+              />
             </div>
           </motion.div>
           <CardTitle className="text-2xl font-bold tracking-tight text-primary">
             Login
           </CardTitle>
-          <CardDescription>
-            {t('login.description')}
-          </CardDescription>
+          <CardDescription>{t('login.description')}</CardDescription>
         </CardHeader>
-        <form onSubmit={(e) => e.preventDefault()}>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            handleLogin();
+          }}
+        >
           <CardContent className="space-y-4 px-6">
             <div className="space-y-2">
-              <Label htmlFor="phone">{t('login.phoneLabel')}</Label>
-              <div className="flex gap-2">
-                <div className="relative flex-grow">
-                    <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    <Input
-                      id="phone"
-                      type="tel"
-                      placeholder={t('login.phonePlaceholder')}
-                      required
-                      className="pl-10"
-                      value={phoneNumber}
-                      onChange={(e) => setPhoneNumber(e.target.value)}
-                      disabled={loading || !!confirmationResult}
-                    />
-                </div>
-                 <Button onClick={handleSendOtp} disabled={loading || !!confirmationResult}>
-                    {loading ? <LoaderCircle className="animate-spin" /> : t('login.sendOtpButton')}
-                </Button>
+              <Label htmlFor="email">Email</Label>
+              <div className="relative">
+                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input
+                  id="email"
+                  type="email"
+                  placeholder="Enter your email"
+                  required
+                  className="pl-10"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  disabled={loading}
+                />
               </div>
             </div>
-             {confirmationResult && (
-              <div className="space-y-2">
-                <Label htmlFor="otp">OTP</Label>
-                <Input id="otp" type="text" placeholder={t('login.otpPlaceholder')} required value={otp} onChange={(e) => setOtp(e.target.value)} disabled={loading} />
+            <div className="space-y-2">
+              <Label htmlFor="password">Password</Label>
+              <div className="relative">
+                <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input
+                  id="password"
+                  type="password"
+                  placeholder="Enter your password"
+                  required
+                  className="pl-10"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  disabled={loading}
+                />
               </div>
-            )}
+            </div>
           </CardContent>
           <CardFooter className="flex-col gap-4 px-6 pb-6">
-            <Button onClick={handleVerifyOtp} className="w-full" disabled={loading || !confirmationResult}>
-               {loading ? <LoaderCircle className="animate-spin" /> : t('login.loginWithOtpButton')}
+            <Button type="submit" className="w-full" disabled={loading}>
+              {loading ? (
+                <LoaderCircle className="animate-spin" />
+              ) : (
+                'Login'
+              )}
             </Button>
+             <p className="text-sm text-center text-muted-foreground">
+                Don't have an account?{' '}
+                <Button variant="link" className="p-0 h-auto" onClick={() => router.push('/signup')}>
+                    Sign Up
+                </Button>
+            </p>
           </CardFooter>
         </form>
       </Card>
