@@ -139,7 +139,7 @@ export default function LoginPage() {
                     alt="Indian Flag"
                     layout="fill"
                     objectFit="cover"
-                    className="absolute z-0 rounded-full"
+                    className="absolute z-0 rounded-md opacity-70"
                 />
                 <div className="relative z-10">
                     <Image
