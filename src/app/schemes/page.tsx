@@ -150,14 +150,15 @@ export default function SchemesPage() {
                     return (
                         <Card key={scheme.id} className="shadow-lg rounded-xl overflow-hidden flex flex-col">
                             {image && (
-                                <Image
-                                    src={image.imageUrl}
-                                    alt={image.description}
-                                    data-ai-hint={image.imageHint}
-                                    width={800}
-                                    height={400}
-                                    className="w-full h-48 object-cover"
-                                />
+                                <div className="relative w-full aspect-[2/1]">
+                                    <Image
+                                        src={image.imageUrl}
+                                        alt={image.description}
+                                        data-ai-hint={image.imageHint}
+                                        fill
+                                        className="object-cover"
+                                    />
+                                </div>
                             )}
                             <div className='flex flex-col flex-grow'>
                                 <CardHeader>
