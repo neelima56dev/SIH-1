@@ -125,7 +125,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-background p-4 bg-no-repeat bg-cover bg-center" style={{backgroundImage: "linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1492496913980-501348b61469?q=80&w=1974&auto=format&fit=crop')"}}>
+    <div className="flex items-center justify-center min-h-screen bg-background p-4 bg-no-repeat bg-cover bg-center" style={{backgroundImage: "linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1560493676-04071c5f467b?q=80&w=1974&auto=format&fit=crop')"}}>
        <div id="recaptcha-container"></div>
       <Card className="w-full max-w-sm shadow-lg rounded-xl overflow-hidden">
         <CardHeader className="items-center text-center">
@@ -135,7 +135,6 @@ export default function LoginPage() {
             animate="visible"
           >
             <div className="w-24 h-24 mb-4 flex items-center justify-center relative">
-                <div className="absolute top-0 w-full h-4 bg-[#FF9933] rounded-t-full"></div>
                  <Image
                   src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg"
                   alt="Emblem of India"
@@ -143,7 +142,6 @@ export default function LoginPage() {
                   height={80}
                   className="drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)] z-10"
                 />
-                <div className="absolute bottom-0 w-full h-4 bg-[#138808] rounded-b-full"></div>
             </div>
           </motion.div>
           <CardTitle className="text-2xl font-bold tracking-tight text-primary">
