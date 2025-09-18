@@ -141,7 +141,7 @@ export default function LoginPage() {
                     objectFit="cover"
                     className="absolute z-0 rounded-full"
                 />
-                <div className="relative z-10 rounded-full p-2">
+                <div className="relative z-10 rounded-full p-2 bg-background/80 backdrop-blur-sm">
                     <Image
                       src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg"
                       alt="Emblem of India"
