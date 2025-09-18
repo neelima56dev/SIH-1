@@ -220,7 +220,7 @@ export default function LoginPage() {
             </Button>
             <div className="relative w-full flex items-center">
               <Separator className="flex-grow" />
-              <span className="mx-2 text-xs text-muted-foreground">{t('login.orSeparator')}</span>
+              <span className="px-2 text-xs text-muted-foreground">{t('login.orSeparator')}</span>
               <Separator className="flex-grow" />
             </div>
             <Button onClick={handleGuestLogin} variant="outline" className="w-full">
