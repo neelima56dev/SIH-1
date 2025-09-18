@@ -1,7 +1,6 @@
 
 'use client';
 
-import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
@@ -9,12 +8,9 @@ import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import {
   Select,
   SelectContent,
@@ -22,122 +18,16 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Phone, LoaderCircle } from 'lucide-react';
 import Image from 'next/image';
-import { auth } from '@/lib/firebase';
-import { RecaptchaVerifier, signInWithPhoneNumber, ConfirmationResult } from 'firebase/auth';
-import { useToast } from '@/hooks/use-toast';
-import { Separator } from '@/components/ui/separator';
 import { useLanguage } from '@/hooks/use-language';
 
-export default function LoginPage() {
+export default function LandingPage() {
   const { language, setLanguage, t } = useLanguage();
-  const [phoneNumber, setPhoneNumber] = useState('');
-  const [otp, setOtp] = useState('');
-  const [confirmationResult, setConfirmationResult] = useState<ConfirmationResult | null>(null);
-  const [loading, setLoading] = useState(false);
   const router = useRouter();
-  const { toast } = useToast();
-
-  useEffect(() => {
-    // Set up reCAPTCHA verifier
-    if (typeof window !== 'undefined' && !window.recaptchaVerifier) {
-      window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
-        'size': 'invisible',
-        'callback': (response: any) => {
-          // reCAPTCHA solved, allow signInWithPhoneNumber.
-        }
-      });
-    }
-  }, []);
 
   const handleLanguageChange = (lang: string) => {
     setLanguage(lang);
   };
-
-  const handleSendOtp = async () => {
-    if (!phoneNumber || phoneNumber.length < 10) {
-      toast({
-        title: t('login.invalidPhoneTitle'),
-        description: t('login.invalidPhoneDescription'),
-        variant: 'destructive'
-      });
-      return;
-    }
-
-    setLoading(true);
-    try {
-      const formattedPhoneNumber = `+91${phoneNumber}`; // Assuming Indian numbers
-      const appVerifier = window.recaptchaVerifier;
-      const confirmation = await signInWithPhoneNumber(auth, formattedPhoneNumber, appVerifier);
-      setConfirmationResult(confirmation);
-      toast({
-        title: t('login.otpSentTitle'),
-        description: t('login.otpSentDescription'),
-      });
-    } catch (error) {
-      console.error("Error sending OTP: ", error);
-      toast({
-        title: t('login.otpFailedTitle'),
-        description: t('login.otpFailedDescription'),
-        variant: 'destructive',
-      });
-       // Reset reCAPTCHA
-      if (typeof window !== 'undefined' && window.recaptchaVerifier) {
-        window.recaptchaVerifier.render().then((widgetId: any) => {
-          window.grecaptcha.reset(widgetId);
-        });
-      }
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleVerifyOtp = async () => {
-    if (!otp || otp.length < 6) {
-       toast({
-        title: t('login.invalidOtpTitle'),
-        description: t('login.invalidOtpDescription'),
-        variant: 'destructive'
-      });
-      return;
-    }
-    if (!confirmationResult) {
-        toast({
-            title: t('login.verificationFailedTitle'),
-            description: t('login.verificationFailedDescription'),
-            variant: 'destructive',
-        });
-        return;
-    }
-
-    setLoading(true);
-    try {
-      await confirmationResult.confirm(otp);
-      toast({
-        title: t('login.loginSuccessTitle'),
-        description: t('login.loginSuccessDescription'),
-      });
-      router.push('/dashboard');
-    } catch (error) {
-      console.error("Error verifying OTP: ", error);
-      toast({
-        title: t('login.invalidOtpTitle'),
-        description: t('login.invalidOtpIncorrectDescription'),
-        variant: 'destructive',
-      });
-    } finally {
-      setLoading(false);
-    }
-  };
-  
-  const handleGuestLogin = () => {
-    toast({
-      title: t('login.guestLoginTitle'),
-      description: t('login.guestLoginDescription'),
-    });
-    router.push('/dashboard');
-  }
 
   const emblemVariants = {
     hidden: { opacity: 0, scale: 0.8 },
@@ -146,7 +36,6 @@ export default function LoginPage() {
 
   return (
     <div className="flex items-center justify-center min-h-screen bg-background p-4 bg-no-repeat bg-cover bg-center" style={{backgroundImage: "linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?q=80&w=1974&auto=format&fit=crop')"}}>
-       <div id="recaptcha-container"></div>
       <Card className="w-full max-w-sm shadow-lg rounded-xl overflow-hidden">
         <CardHeader className="items-center text-center">
           <motion.div
@@ -171,10 +60,9 @@ export default function LoginPage() {
             {t('login.description')}
           </CardDescription>
         </CardHeader>
-        <form onSubmit={(e) => e.preventDefault()}>
-          <CardContent className="space-y-4 px-6">
+        <CardContent className="space-y-4 px-6 pb-6">
             <div className="space-y-2">
-              <Label htmlFor="language">{t('login.languageLabel')}</Label>
+              <label htmlFor="language" className="text-sm font-medium">{t('login.languageLabel')}</label>
               <Select value={language} onValueChange={handleLanguageChange}>
                 <SelectTrigger id="language">
                   <SelectValue placeholder="Select language" />
@@ -186,50 +74,25 @@ export default function LoginPage() {
                 </SelectContent>
               </Select>
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="phone">{t('login.phoneLabel')}</Label>
-              <div className="flex gap-2">
-                <div className="relative flex-grow">
-                    <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    <Input
-                      id="phone"
-                      type="tel"
-                      placeholder={t('login.phonePlaceholder')}
-                      required
-                      className="pl-10"
-                      value={phoneNumber}
-                      onChange={(e) => setPhoneNumber(e.target.value)}
-                      disabled={loading || !!confirmationResult}
-                    />
-                </div>
-                 <Button onClick={handleSendOtp} disabled={loading || !!confirmationResult}>
-                    {loading ? <LoaderCircle className="animate-spin" /> : t('login.sendOtpButton')}
+            <div className='flex flex-col gap-4'>
+                <Button onClick={() => router.push('/login')} className="w-full">
+                    Login
                 </Button>
-              </div>
+                <Button onClick={() => router.push('/signup')} className="w-full" variant="secondary">
+                    Sign Up
+                </Button>
+                 <div className="flex w-full items-center gap-4 my-2">
+                    <div className="flex-grow border-t border-muted"></div>
+                    <span className="text-xs text-muted-foreground">
+                        {t('login.orSeparator')}
+                    </span>
+                    <div className="flex-grow border-t border-muted"></div>
+                </div>
+                <Button onClick={() => router.push('/dashboard')} variant="outline" className="w-full">
+                {t('login.continueAsGuestButton')}
+                </Button>
             </div>
-             {confirmationResult && (
-              <div className="space-y-2">
-                <Label htmlFor="otp">OTP</Label>
-                <Input id="otp" type="text" placeholder={t('login.otpPlaceholder')} required value={otp} onChange={(e) => setOtp(e.target.value)} disabled={loading} />
-              </div>
-            )}
-          </CardContent>
-          <CardFooter className="flex-col gap-4 px-6 pb-6">
-            <Button onClick={handleVerifyOtp} className="w-full" disabled={loading || !confirmationResult}>
-               {loading ? <LoaderCircle className="animate-spin" /> : t('login.loginWithOtpButton')}
-            </Button>
-            <div className="flex w-full items-center gap-4 my-2">
-              <div className="flex-grow border-t border-muted"></div>
-              <span className="text-xs text-muted-foreground">
-                {t('login.orSeparator')}
-              </span>
-              <div className="flex-grow border-t border-muted"></div>
-            </div>
-            <Button onClick={handleGuestLogin} variant="outline" className="w-full">
-              {t('login.continueAsGuestButton')}
-            </Button>
-          </CardFooter>
-        </form>
+        </CardContent>
       </Card>
     </div>
   );
