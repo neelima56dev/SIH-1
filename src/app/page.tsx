@@ -147,7 +147,7 @@ export default function LoginPage() {
                       alt="Emblem of India"
                       width={60}
                       height={60}
-                      className="drop-shadow-lg"
+                      className="drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)]"
                     />
                 </div>
             </div>
