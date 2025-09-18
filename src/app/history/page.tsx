@@ -25,25 +25,40 @@ import { type Conversation } from '@/lib/types';
 import { format } from 'date-fns';
 import { MessageSquare, History, Bell, User, Phone, BookOpenCheck } from 'lucide-react';
 import { useLanguage } from '@/hooks/use-language';
+import { auth } from '@/lib/firebase';
+import type { User as FirebaseUser } from 'firebase/auth';
 
 export default function HistoryPage() {
   const router = useRouter();
   const { t } = useLanguage();
   const [pastQueries, setPastQueries] = useState<Conversation[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [user, setUser] = useState<FirebaseUser | null>(null);
 
   useEffect(() => {
+    const unsubscribe = auth.onAuthStateChanged((currentUser) => {
+      setUser(currentUser);
+    });
+    return () => unsubscribe();
+  }, []);
+
+  useEffect(() => {
+    setIsLoading(true);
     try {
-      const storedHistory = localStorage.getItem('krishi-history');
+      const historyKey = user ? `krishi-history-${user.uid}` : 'krishi-history-guest';
+      const storedHistory = localStorage.getItem(historyKey);
       if (storedHistory) {
         setPastQueries(JSON.parse(storedHistory));
+      } else {
+        setPastQueries([]);
       }
     } catch (error) {
       console.error("Could not retrieve history:", error);
+      setPastQueries([]);
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [user]);
 
   return (
     <SidebarProvider>

@@ -49,6 +49,8 @@ import {
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useLanguage } from '@/hooks/use-language';
+import { auth } from '@/lib/firebase';
+import type { User as FirebaseUser } from 'firebase/auth';
 
 export default function AskPage() {
   const router = useRouter();
@@ -56,6 +58,7 @@ export default function AskPage() {
   
   const [messages, setMessages] = useState<Message[]>([]);
   const [location, setLocation] = useState(t('ask.detectingLocation'));
+  const [user, setUser] = useState<FirebaseUser | null>(null);
   const [optimisticMessages, addOptimisticMessage] = useOptimistic<
     Message[],
     Message
@@ -65,6 +68,13 @@ export default function AskPage() {
   );
   const formRef = useRef<HTMLFormElement>(null);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const unsubscribe = auth.onAuthStateChanged((currentUser) => {
+      setUser(currentUser);
+    });
+    return () => unsubscribe();
+  }, []);
 
   useEffect(() => {
     setMessages([
@@ -131,11 +141,12 @@ export default function AskPage() {
       date: new Date().toISOString(),
     };
     try {
+      const historyKey = user ? `krishi-history-${user.uid}` : 'krishi-history-guest';
       const history: Conversation[] = JSON.parse(
-        localStorage.getItem('krishi-history') || '[]'
+        localStorage.getItem(historyKey) || '[]'
       );
       history.unshift(newConversation);
-      localStorage.setItem('krishi-history', JSON.stringify(history));
+      localStorage.setItem(historyKey, JSON.stringify(history));
     } catch (error) {
       console.error('Could not save to history:', error);
     }

@@ -55,6 +55,7 @@ export default function ProfilePage() {
       setUser(currentUser);
       if (currentUser) {
         // You might want to fetch user-specific profile data from a database here
+        // For now, we'll use a default profile for logged-in users
         setProfile(defaultProfile);
       } else {
         setProfile(guestProfile);
@@ -63,6 +64,10 @@ export default function ProfilePage() {
 
     return () => unsubscribe();
   }, []);
+
+  useEffect(() => {
+      setTempProfile(profile);
+  },[profile])
 
 
   const handleEdit = () => {
