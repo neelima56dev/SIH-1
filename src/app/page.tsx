@@ -218,9 +218,12 @@ export default function LoginPage() {
             <Button onClick={handleVerifyOtp} className="w-full" disabled={loading || !confirmationResult}>
                {loading ? <LoaderCircle className="animate-spin" /> : t('login.loginWithOtpButton')}
             </Button>
-            <div className="relative w-full flex justify-center my-2">
-              <Separator className="absolute top-1/2 left-0 w-full -z-10" />
-              <span className="px-2 bg-card text-xs text-muted-foreground">{t('login.orSeparator')}</span>
+            <div className="flex w-full items-center gap-4 my-2">
+              <div className="flex-grow border-t border-muted"></div>
+              <span className="text-xs text-muted-foreground">
+                {t('login.orSeparator')}
+              </span>
+              <div className="flex-grow border-t border-muted"></div>
             </div>
             <Button onClick={handleGuestLogin} variant="outline" className="w-full">
               {t('login.continueAsGuestButton')}
