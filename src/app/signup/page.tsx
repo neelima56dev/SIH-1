@@ -15,7 +15,7 @@ import {
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Phone, LoaderCircle } from 'lucide-react';
+import { Phone, LoaderCircle, User, Mail, KeyRound } from 'lucide-react';
 import Image from 'next/image';
 import { auth } from '@/lib/firebase';
 import { RecaptchaVerifier, signInWithPhoneNumber, ConfirmationResult } from 'firebase/auth';
@@ -24,6 +24,9 @@ import { useLanguage } from '@/hooks/use-language';
 
 export default function SignupPage() {
   const { t } = useLanguage();
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [phoneNumber, setPhoneNumber] = useState('');
   const [otp, setOtp] = useState('');
   const [confirmationResult, setConfirmationResult] = useState<ConfirmationResult | null>(null);
@@ -122,6 +125,8 @@ export default function SignupPage() {
     visible: { opacity: 1, scale: 1, transition: { type: 'spring', stiffness: 80, damping: 12 } },
   };
 
+  const isOtpSent = !!confirmationResult;
+
   return (
     <div className="flex items-center justify-center min-h-screen bg-background p-4 bg-no-repeat bg-cover bg-center" style={{backgroundImage: "linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?q=80&w=1974&auto=format&fit=crop')"}}>
        <div id="recaptcha-container"></div>
@@ -151,6 +156,31 @@ export default function SignupPage() {
         </CardHeader>
         <form onSubmit={(e) => e.preventDefault()}>
           <CardContent className="space-y-4 px-6">
+            {!isOtpSent && (
+                <>
+                    <div className="space-y-2">
+                        <Label htmlFor="name">Name</Label>
+                        <div className="relative">
+                            <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                            <Input id="name" placeholder="Enter your name" value={name} onChange={(e) => setName(e.target.value)} required className="pl-10"/>
+                        </div>
+                    </div>
+                     <div className="space-y-2">
+                        <Label htmlFor="email">Email</Label>
+                        <div className="relative">
+                            <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                            <Input id="email" type="email" placeholder="Enter your email" value={email} onChange={(e) => setEmail(e.target.value)} required className="pl-10"/>
+                        </div>
+                    </div>
+                     <div className="space-y-2">
+                        <Label htmlFor="password">Password</Label>
+                        <div className="relative">
+                            <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                            <Input id="password" type="password" placeholder="Create a password" value={password} onChange={(e) => setPassword(e.target.value)} required className="pl-10"/>
+                        </div>
+                    </div>
+                </>
+            )}
             <div className="space-y-2">
               <Label htmlFor="phone">{t('login.phoneLabel')}</Label>
               <div className="flex gap-2">
@@ -164,15 +194,15 @@ export default function SignupPage() {
                       className="pl-10"
                       value={phoneNumber}
                       onChange={(e) => setPhoneNumber(e.target.value)}
-                      disabled={loading || !!confirmationResult}
+                      disabled={loading || isOtpSent}
                     />
                 </div>
-                 <Button onClick={handleSendOtp} disabled={loading || !!confirmationResult}>
+                 <Button onClick={handleSendOtp} disabled={loading || isOtpSent}>
                     {loading ? <LoaderCircle className="animate-spin" /> : t('login.sendOtpButton')}
                 </Button>
               </div>
             </div>
-             {confirmationResult && (
+             {isOtpSent && (
               <div className="space-y-2">
                 <Label htmlFor="otp">OTP</Label>
                 <Input id="otp" type="text" placeholder={t('login.otpPlaceholder')} required value={otp} onChange={(e) => setOtp(e.target.value)} disabled={loading} />
@@ -180,8 +210,8 @@ export default function SignupPage() {
             )}
           </CardContent>
           <CardFooter className="flex-col gap-4 px-6 pb-6">
-            <Button onClick={handleVerifyOtp} className="w-full" disabled={loading || !confirmationResult}>
-               {loading ? <LoaderCircle className="animate-spin" /> : 'Sign Up with OTP'}
+            <Button onClick={handleVerifyOtp} className="w-full" disabled={loading || !isOtpSent}>
+               {loading ? <LoaderCircle className="animate-spin" /> : 'Create Account'}
             </Button>
           </CardFooter>
         </form>
@@ -189,3 +219,5 @@ export default function SignupPage() {
     </div>
   );
 }
+
+    
