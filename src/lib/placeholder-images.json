@@ -21,32 +21,32 @@
     },
     {
       "id": "scheme-pm-kisan",
-      "description": "A farmer receiving benefits.",
-      "imageUrl": "https://picsum.photos/seed/scheme1/400/200",
-      "imageHint": "farmer benefit"
+      "description": "A happy farmer in a field, representing financial support.",
+      "imageUrl": "https://images.unsplash.com/photo-1557994899-72439a3f9e99?q=80&w=800&auto=format&fit=crop",
+      "imageHint": "happy farmer"
     },
     {
       "id": "scheme-soil-health-card",
-      "description": "A soil health card.",
-      "imageUrl": "https://picsum.photos/seed/scheme2/400/200",
-      "imageHint": "soil card"
+      "description": "A person holding soil in their hands, symbolizing soil testing.",
+      "imageUrl": "https://images.unsplash.com/photo-1550907433-5c8e2a3c26d4?q=80&w=800&auto=format&fit=crop",
+      "imageHint": "soil health"
     },
     {
       "id": "scheme-pm-fasal-bima",
-      "description": "Crops in a field.",
-      "imageUrl": "https://picsum.photos/seed/scheme3/400/200",
-      "imageHint": "crop field"
+      "description": "Lush green crops under a clear sky, representing crop insurance and security.",
+      "imageUrl": "https://images.unsplash.com/photo-1560493676-04071c5f467b?q=80&w=800&auto=format&fit=crop",
+      "imageHint": "crop insurance"
     },
     {
       "id": "scheme-rkv",
-      "description": "Holistic agriculture development.",
-      "imageUrl": "https://picsum.photos/seed/scheme4/400/200",
+      "description": "A diverse range of agricultural activities, showing holistic development.",
+      "imageUrl": "https://images.unsplash.com/photo-1492496913980-501348b61469?q=80&w=800&auto=format&fit=crop",
       "imageHint": "agriculture development"
     },
     {
       "id": "scheme-nmsa",
-      "description": "Sustainable agriculture practices.",
-      "imageUrl": "https://picsum.photos/seed/scheme5/400/200",
+      "description": "An image showing efficient water usage in a farm, like drip irrigation.",
+      "imageUrl": "https://images.unsplash.com/photo-1621939522434-3c11484b8a2a?q=80&w=800&auto=format&fit=crop",
       "imageHint": "sustainable agriculture"
     }
   ]
