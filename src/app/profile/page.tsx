@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Header } from '@/components/header';
 import {
@@ -26,17 +26,44 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useLanguage } from '@/hooks/use-language';
+import { auth } from '@/lib/firebase';
+import { onAuthStateChanged, User as FirebaseUser } from 'firebase/auth';
+
+const defaultProfile = {
+  name: 'Farmer John',
+  location: 'Kerala, India',
+  crops: 'Rice, Coconut, Spices',
+};
+
+const guestProfile = {
+  name: 'Guest',
+  location: 'Not specified',
+  crops: 'Not specified',
+};
+
 
 export default function ProfilePage() {
   const router = useRouter();
   const { t } = useLanguage();
   const [isEditing, setIsEditing] = useState(false);
-  const [profile, setProfile] = useState({
-    name: 'Farmer John',
-    location: 'Kerala, India',
-    crops: 'Rice, Coconut, Spices',
-  });
+  const [user, setUser] = useState<FirebaseUser | null>(null);
+  const [profile, setProfile] = useState(guestProfile);
   const [tempProfile, setTempProfile] = useState(profile);
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+      if (currentUser) {
+        // You might want to fetch user-specific profile data from a database here
+        setProfile(defaultProfile);
+      } else {
+        setProfile(guestProfile);
+      }
+    });
+
+    return () => unsubscribe();
+  }, []);
+
 
   const handleEdit = () => {
     setTempProfile(profile);
@@ -48,6 +75,7 @@ export default function ProfilePage() {
   };
 
   const handleSave = () => {
+    // Here you would typically save the profile to your database
     setProfile(tempProfile);
     setIsEditing(false);
   };
@@ -56,6 +84,8 @@ export default function ProfilePage() {
     const { id, value } = e.target;
     setTempProfile((prev) => ({ ...prev, [id]: value }));
   };
+
+  const isGuest = !user;
 
   return (
     <SidebarProvider>
@@ -134,7 +164,7 @@ export default function ProfilePage() {
               <div className="flex justify-between items-center mb-4">
                 <h2 className="text-2xl font-bold text-primary">{t('profile.title')}</h2>
                 {!isEditing && (
-                  <Button variant="outline" onClick={handleEdit}>
+                  <Button variant="outline" onClick={handleEdit} disabled={isGuest}>
                     <Pencil className="mr-2 h-4 w-4" /> {t('profile.editButton')}
                   </Button>
                 )}
