@@ -9,9 +9,9 @@
     },
     {
       "id": "farm-context-image",
-      "description": "A lush green farm.",
-      "imageUrl": "https://picsum.photos/seed/krishi2/300/200",
-      "imageHint": "farm landscape"
+      "description": "A lush green rice paddy field.",
+      "imageUrl": "https://images.unsplash.com/photo-1596753861250-13d78997a3b3?q=80&w=800&auto=format&fit=crop",
+      "imageHint": "rice paddy"
     },
     {
       "id": "dashboard-hero",
@@ -22,7 +22,7 @@
     {
       "id": "scheme-pm-kisan",
       "description": "A smiling farmer in a field, representing the income support provided by the scheme.",
-      "imageUrl": "https://images.unsplash.com/photo-1557945326-e3a1e53c4b8b?q=80&w=800&auto=format&fit=crop",
+      "imageUrl": "https://storage.googleapis.com/aifirebase-761ce.appspot.com/user_images/1d13f9f95f4640169d1b09b0b14de2f07d2f954cfd3148a0a75d5e5e04300305.png",
       "imageHint": "happy farmer"
     },
     {
