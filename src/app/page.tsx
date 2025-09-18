@@ -119,18 +119,8 @@ export default function LoginPage() {
   };
 
   const emblemVariants = {
-    hidden: { opacity: 0, scale: 0.5, x: 200 },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      x: 0,
-      transition: {
-        type: 'spring',
-        stiffness: 100,
-        damping: 10,
-        delay: 0.2
-      },
-    }
+    hidden: { opacity: 0, x: 200 },
+    visible: { opacity: 1, x: 0, transition: { type: 'spring', stiffness: 80, damping: 12 } },
   };
 
   return (
@@ -143,7 +133,7 @@ export default function LoginPage() {
             initial="hidden"
             animate="visible"
           >
-            <div className="relative w-20 h-20 mb-4 flex items-center justify-center">
+            <div className="relative w-24 h-24 mb-4 flex items-center justify-center">
                 <Image
                     src="https://upload.wikimedia.org/wikipedia/en/4/41/Flag_of_India.svg"
                     alt="Indian Flag"
@@ -151,12 +141,13 @@ export default function LoginPage() {
                     objectFit="cover"
                     className="absolute z-0 rounded-full"
                 />
-                <div className="relative z-10 bg-white/80 backdrop-blur-sm rounded-full p-2 shadow-md">
+                <div className="relative z-10 rounded-full p-2">
                     <Image
                       src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg"
                       alt="Emblem of India"
-                      width={50}
-                      height={50}
+                      width={60}
+                      height={60}
+                      className="drop-shadow-lg"
                     />
                 </div>
             </div>
