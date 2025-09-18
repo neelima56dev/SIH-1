@@ -27,6 +27,7 @@ import Image from 'next/image';
 import { auth } from '@/lib/firebase';
 import { RecaptchaVerifier, signInWithPhoneNumber, ConfirmationResult } from 'firebase/auth';
 import { useToast } from '@/hooks/use-toast';
+import { Separator } from '@/components/ui/separator';
 
 export default function LoginPage() {
   const [language, setLanguage] = useState('en');
@@ -73,7 +74,7 @@ export default function LoginPage() {
       console.error("Error sending OTP: ", error);
       toast({
         title: 'Failed to Send OTP',
-        description: 'Please check the phone number or try again later.',
+        description: 'Please check the phone number or try again later. You may need to configure test phone numbers in Firebase.',
         variant: 'destructive',
       });
     } finally {
@@ -118,14 +119,22 @@ export default function LoginPage() {
       setLoading(false);
     }
   };
+  
+  const handleGuestLogin = () => {
+    toast({
+      title: 'Welcome, Guest!',
+      description: 'You are now exploring the app as a guest.',
+    });
+    router.push('/dashboard');
+  }
 
   const emblemVariants = {
-    hidden: { opacity: 0, x: 200 },
+    hidden: { opacity: 0, x: 0 },
     visible: { opacity: 1, x: 0, transition: { type: 'spring', stiffness: 80, damping: 12 } },
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-background p-4 bg-no-repeat bg-cover bg-center" style={{backgroundImage: "linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1560493676-04071c5f467b?q=80&w=1974&auto=format&fit=crop')"}}>
+    <div className="flex items-center justify-center min-h-screen bg-background p-4 bg-no-repeat bg-cover bg-center" style={{backgroundImage: "linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?q=80&w=1974&auto=format&fit=crop')"}}>
        <div id="recaptcha-container"></div>
       <Card className="w-full max-w-sm shadow-lg rounded-xl overflow-hidden">
         <CardHeader className="items-center text-center">
@@ -194,9 +203,17 @@ export default function LoginPage() {
               </div>
             )}
           </CardContent>
-          <CardFooter className="px-6 pb-6">
+          <CardFooter className="flex-col gap-4 px-6 pb-6">
             <Button onClick={handleVerifyOtp} className="w-full" disabled={loading || !confirmationResult}>
-               {loading ? <LoaderCircle className="animate-spin" /> : 'Login'}
+               {loading ? <LoaderCircle className="animate-spin" /> : 'Login with OTP'}
+            </Button>
+            <div className="relative w-full flex items-center">
+              <Separator className="flex-grow" />
+              <span className="mx-2 text-xs text-muted-foreground">OR</span>
+              <Separator className="flex-grow" />
+            </div>
+            <Button onClick={handleGuestLogin} variant="outline" className="w-full">
+              Continue as Guest
             </Button>
           </CardFooter>
         </form>
