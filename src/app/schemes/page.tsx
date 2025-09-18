@@ -148,7 +148,7 @@ export default function SchemesPage() {
                 {schemes.map((scheme) => {
                     const image = PlaceHolderImages.find(p => p.id === scheme.imageId);
                     return (
-                        <Card key={scheme.id} className="shadow-lg rounded-xl overflow-hidden flex flex-col">
+                        <Card key={scheme.id} className="shadow-lg rounded-xl overflow-hidden">
                             {image && (
                                 <div className="relative w-full h-48">
                                     <Image
@@ -160,9 +160,9 @@ export default function SchemesPage() {
                                     />
                                 </div>
                             )}
-                            <div className='flex flex-col flex-grow p-6'>
+                            <div className='p-6'>
                                 <CardTitle>{scheme.title}</CardTitle>
-                                <CardDescription className='mt-2 flex-grow'>{scheme.description}</CardDescription>
+                                <CardDescription className='mt-2'>{scheme.description}</CardDescription>
                                 <CardFooter className='p-0 mt-4'>
                                     <Button asChild variant="link" className='px-0'>
                                         <a href={scheme.url} target='_blank' rel='noopener noreferrer'>
