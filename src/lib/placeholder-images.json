@@ -21,9 +21,9 @@
     },
     {
       "id": "scheme-pm-kisan",
-      "description": "A happy farmer in a field, representing financial support.",
-      "imageUrl": "https://images.unsplash.com/photo-1557994899-72439a3f9e99?q=80&w=800&auto=format&fit=crop",
-      "imageHint": "happy farmer"
+      "description": "PM Modi at a PM-KISAN event.",
+      "imageUrl": "https://storage.googleapis.com/aifirebase-761ce.appspot.com/user_images/1d13f9f95f4640169d1b09b0b14de2f07d2f954cfd3148a0a75d5e5e04300305.png",
+      "imageHint": "government event"
     },
     {
       "id": "scheme-soil-health-card",
