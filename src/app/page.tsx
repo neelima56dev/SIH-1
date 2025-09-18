@@ -88,7 +88,7 @@ export default function LandingPage() {
                     </span>
                     <div className="flex-grow border-t border-muted"></div>
                 </div>
-                <Button onClick={() => router.push('/dashboard')} variant="outline" className="w-full">
+                <Button onClick={() => router.push('/dashboard')} variant="outline" className="w-full font-bold">
                 {t('login.continueAsGuestButton')}
                 </Button>
             </div>
