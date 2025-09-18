@@ -18,7 +18,7 @@ import { Label } from '@/components/ui/label';
 import { Phone, LoaderCircle, User, Mail, KeyRound } from 'lucide-react';
 import Image from 'next/image';
 import { auth } from '@/lib/firebase';
-import { RecaptchaVerifier, signInWithPhoneNumber, ConfirmationResult } from 'firebase/auth';
+import { RecaptchaVerifier, signInWithPhoneNumber, ConfirmationResult, createUserWithEmailAndPassword } from 'firebase/auth';
 import { useToast } from '@/hooks/use-toast';
 import { useLanguage } from '@/hooks/use-language';
 
@@ -31,6 +31,7 @@ export default function SignupPage() {
   const [otp, setOtp] = useState('');
   const [confirmationResult, setConfirmationResult] = useState<ConfirmationResult | null>(null);
   const [loading, setLoading] = useState(false);
+  const [step, setStep] = useState(1); // 1 for details, 2 for OTP
   const router = useRouter();
   const { toast } = useToast();
 
@@ -45,8 +46,16 @@ export default function SignupPage() {
     }
   }, []);
 
-  const handleSendOtp = async () => {
-    if (!phoneNumber || phoneNumber.length < 10) {
+  const handleCreateAccountAndSendOtp = async () => {
+    if (!name || !email || !password || !phoneNumber) {
+        toast({
+            title: 'Missing Fields',
+            description: 'Please fill out all the fields.',
+            variant: 'destructive',
+        });
+        return;
+    }
+     if (phoneNumber.length < 10) {
       toast({
         title: t('login.invalidPhoneTitle'),
         description: t('login.invalidPhoneDescription'),
@@ -57,30 +66,47 @@ export default function SignupPage() {
 
     setLoading(true);
     try {
-      const formattedPhoneNumber = `+91${phoneNumber}`;
-      const appVerifier = window.recaptchaVerifier;
-      const confirmation = await signInWithPhoneNumber(auth, formattedPhoneNumber, appVerifier);
-      setConfirmationResult(confirmation);
-      toast({
-        title: t('login.otpSentTitle'),
-        description: t('login.otpSentDescription'),
-      });
-    } catch (error) {
-      console.error("Error sending OTP: ", error);
-      toast({
-        title: t('login.otpFailedTitle'),
-        description: t('login.otpFailedDescription'),
-        variant: 'destructive',
-      });
-      if (typeof window !== 'undefined' && window.recaptchaVerifier) {
-        window.recaptchaVerifier.render().then((widgetId: any) => {
-          window.grecaptcha.reset(widgetId);
+        // 1. Create user with email and password
+        await createUserWithEmailAndPassword(auth, email, password);
+
+        // 2. Send phone verification OTP
+        const formattedPhoneNumber = `+91${phoneNumber}`;
+        const appVerifier = window.recaptchaVerifier;
+        const confirmation = await signInWithPhoneNumber(auth, formattedPhoneNumber, appVerifier);
+        
+        setConfirmationResult(confirmation);
+        setStep(2); // Move to OTP verification step
+        toast({
+            title: t('login.otpSentTitle'),
+            description: t('login.otpSentDescription'),
         });
-      }
+    } catch (error: any) {
+        console.error("Error creating account or sending OTP: ", error);
+        let errorMessage = 'An error occurred. Please try again.';
+        if (error.code === 'auth/email-already-in-use') {
+            errorMessage = 'This email is already in use. Please log in or use a different email.';
+        } else if (error.code === 'auth/weak-password') {
+            errorMessage = 'The password is too weak. Please choose a stronger password.';
+        }
+        
+        toast({
+            title: 'Sign Up Failed',
+            description: errorMessage,
+            variant: 'destructive',
+        });
+
+        if (typeof window !== 'undefined' && window.recaptchaVerifier) {
+            window.recaptchaVerifier.render().then((widgetId: any) => {
+                if (window.grecaptcha) {
+                    window.grecaptcha.reset(widgetId);
+                }
+            });
+        }
     } finally {
-      setLoading(false);
+        setLoading(false);
     }
-  };
+  }
+
 
   const handleVerifyOtp = async () => {
     if (!otp || otp.length < 6) {
@@ -103,6 +129,7 @@ export default function SignupPage() {
     setLoading(true);
     try {
       await confirmationResult.confirm(otp);
+      // Phone is now linked to the user created in the previous step
       toast({
         title: 'Sign Up Successful!',
         description: 'Welcome to KrishiMitra.',
@@ -124,8 +151,6 @@ export default function SignupPage() {
     hidden: { opacity: 0, scale: 0.8 },
     visible: { opacity: 1, scale: 1, transition: { type: 'spring', stiffness: 80, damping: 12 } },
   };
-
-  const isOtpSent = !!confirmationResult;
 
   return (
     <div className="flex items-center justify-center min-h-screen bg-background p-4 bg-no-repeat bg-cover bg-center" style={{backgroundImage: "linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?q=80&w=1974&auto=format&fit=crop')"}}>
@@ -151,12 +176,19 @@ export default function SignupPage() {
             Sign Up
           </CardTitle>
           <CardDescription>
-            Create an account to get started.
+            {step === 1 ? 'Create an account to get started.' : 'Verify your phone number.'}
           </CardDescription>
         </CardHeader>
-        <form onSubmit={(e) => e.preventDefault()}>
+        <form onSubmit={(e) => {
+            e.preventDefault();
+            if(step === 1) {
+                handleCreateAccountAndSendOtp();
+            } else {
+                handleVerifyOtp();
+            }
+        }}>
           <CardContent className="space-y-4 px-6">
-            {!isOtpSent && (
+            {step === 1 ? (
                 <>
                     <div className="space-y-2">
                         <Label htmlFor="name">Name</Label>
@@ -179,30 +211,24 @@ export default function SignupPage() {
                             <Input id="password" type="password" placeholder="Create a password" value={password} onChange={(e) => setPassword(e.target.value)} required className="pl-10"/>
                         </div>
                     </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="phone">{t('login.phoneLabel')}</Label>
+                        <div className="relative flex-grow">
+                            <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                            <Input
+                            id="phone"
+                            type="tel"
+                            placeholder={t('login.phonePlaceholder')}
+                            required
+                            className="pl-10"
+                            value={phoneNumber}
+                            onChange={(e) => setPhoneNumber(e.target.value)}
+                            disabled={loading}
+                            />
+                        </div>
+                    </div>
                 </>
-            )}
-            <div className="space-y-2">
-              <Label htmlFor="phone">{t('login.phoneLabel')}</Label>
-              <div className="flex gap-2">
-                <div className="relative flex-grow">
-                    <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    <Input
-                      id="phone"
-                      type="tel"
-                      placeholder={t('login.phonePlaceholder')}
-                      required
-                      className="pl-10"
-                      value={phoneNumber}
-                      onChange={(e) => setPhoneNumber(e.target.value)}
-                      disabled={loading || isOtpSent}
-                    />
-                </div>
-                 <Button onClick={handleSendOtp} disabled={loading || isOtpSent}>
-                    {loading ? <LoaderCircle className="animate-spin" /> : t('login.sendOtpButton')}
-                </Button>
-              </div>
-            </div>
-             {isOtpSent && (
+            ) : (
               <div className="space-y-2">
                 <Label htmlFor="otp">OTP</Label>
                 <Input id="otp" type="text" placeholder={t('login.otpPlaceholder')} required value={otp} onChange={(e) => setOtp(e.target.value)} disabled={loading} />
@@ -210,15 +236,17 @@ export default function SignupPage() {
             )}
           </CardContent>
           <CardFooter className="flex-col gap-4 px-6 pb-6">
-            <Button onClick={handleVerifyOtp} className="w-full" disabled={loading || !isOtpSent}>
-               {loading ? <LoaderCircle className="animate-spin" /> : 'Create Account'}
+            <Button type="submit" className="w-full" disabled={loading}>
+               {loading ? <LoaderCircle className="animate-spin" /> : (step === 1 ? 'Create Account & Verify' : 'Verify & Finish')}
             </Button>
-            <p className="text-sm text-center text-muted-foreground">
-                Already have an account?{' '}
-                <Button variant="link" className="p-0 h-auto" onClick={() => router.push('/login')}>
-                    Login
-                </Button>
-            </p>
+            {step === 1 && (
+                <p className="text-sm text-center text-muted-foreground">
+                    Already have an account?{' '}
+                    <Button variant="link" className="p-0 h-auto" onClick={() => router.push('/login')}>
+                        Login
+                    </Button>
+                </p>
+            )}
           </CardFooter>
         </form>
       </Card>
