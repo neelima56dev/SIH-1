@@ -86,32 +86,8 @@ export function Header() {
             </div>
           </PopoverContent>
         </Popover>
-
-        <Dialog>
-          <DialogTrigger asChild>
-            <Button variant="outline">
-              <LifeBuoy className="mr-2 h-4 w-4" />
-              Escalate
-            </Button>
-          </DialogTrigger>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>{t('chat.escalateTitle')}</DialogTitle>
-              <DialogDescription>
-                {t('chat.escalateDescription')}
-              </DialogDescription>
-            </DialogHeader>
-            <DialogFooter>
-              <DialogClose asChild>
-                <Button variant="outline">{t('chat.cancelButton')}</Button>
-              </DialogClose>
-              <DialogClose asChild>
-                <Button>{t('chat.confirmButton')}</Button>
-              </DialogClose>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
       </div>
     </header>
   );
 }
+
