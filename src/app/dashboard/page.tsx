@@ -145,7 +145,7 @@ export default function DashboardPage() {
                     {t('dashboard.welcomeSubtitle')}
                   </p>
                </div>
-              <div className="grid grid-cols-2 lg:grid-cols-6 gap-6">
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-6">
                 <DashboardCard
                   title={t('dashboard.askQueryTitle')}
                   description={t('dashboard.askQueryDescription')}
